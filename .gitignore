@@ -9,3 +9,4 @@ analysis/raw/
 kb/index/
 kb/cache/
 .DS_Store
+*.tsbuildinfo
