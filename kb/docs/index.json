@@ -1,0 +1,6 @@
+{
+  "manual-a-instant": { "title": "品牌A 即熱式電熱水器 使用說明書", "source": "manual", "audience": "public", "product_id": "wh-a-instant", "category": "water_heater" },
+  "manual-b-15g": { "title": "品牌B 15加侖儲熱式 使用說明書", "source": "manual", "audience": "public", "product_id": "wh-b-15g", "category": "water_heater" },
+  "course-c-2026-10": { "title": "品牌C 廠商課程 2026/10", "source": "course", "audience": "staff", "product_id": "wh-c-gas-fe", "category": "water_heater" },
+  "store_qa": { "title": "民族店門市問答", "source": "store_qa", "audience": "staff", "product_id": null, "category": "water_heater" }
+}

@@ -1,0 +1,20 @@
+{
+  "_note": "門檻調整用。answerable=true 的題目要等真實說明書放進 kb/docs/ 後，依實際內容確認 expect_doc（填 doc_id）。answerable=false 是知識庫不該有答案的題目。",
+  "questions": [
+    { "q": "熱水器怎麼調溫度？", "mode": "customer", "filters": { "product_id": "wh-b-15g" }, "answerable": true, "expect_doc": "manual-b-15g" },
+    { "q": "熱水器要怎麼開機和關機？", "mode": "customer", "filters": { "product_id": "wh-b-15g" }, "answerable": true, "expect_doc": "manual-b-15g" },
+    { "q": "面板上的燈一直閃是什麼意思？", "mode": "customer", "filters": { "product_id": "wh-b-15g" }, "answerable": true, "expect_doc": "manual-b-15g" },
+    { "q": "熱水器多久要保養一次？", "mode": "customer", "filters": { "product_id": "wh-b-15g" }, "answerable": true, "expect_doc": "manual-b-15g" },
+    { "q": "儲熱式跟即熱式哪個比較省電？", "mode": "staff", "filters": {}, "answerable": true, "expect_doc": null },
+    { "q": "即熱式電熱水器需要什麼電源？", "mode": "staff", "filters": {}, "answerable": true, "expect_doc": "manual-a-instant" },
+    { "q": "即熱式熱水器的安裝空間需要多大？", "mode": "staff", "filters": {}, "answerable": true, "expect_doc": "manual-a-instant" },
+    { "q": "15 加侖儲熱式的加熱時間大約多久？", "mode": "staff", "filters": {}, "answerable": true, "expect_doc": "manual-b-15g" },
+    { "q": "強制排氣瓦斯熱水器的排氣管要裝在哪裡？", "mode": "staff", "filters": {}, "answerable": true, "expect_doc": "course-c-2026-10" },
+    { "q": "熱水器有哪些安全保護裝置？", "mode": "staff", "filters": {}, "answerable": true, "expect_doc": null },
+    { "q": "買熱水器可以加保意外險嗎？", "mode": "staff", "filters": {}, "answerable": false },
+    { "q": "這台的股票代號是多少？", "mode": "staff", "filters": {}, "answerable": false },
+    { "q": "颱風天外牆的熱水器會不會被吹走？", "mode": "customer", "filters": { "product_id": "wh-b-15g" }, "answerable": false },
+    { "q": "可以用熱水器的熱水泡茶嗎？", "mode": "customer", "filters": { "product_id": "wh-b-15g" }, "answerable": false },
+    { "q": "冷氣分離式的室外機可以裝在頂樓嗎？", "mode": "staff", "filters": {}, "answerable": false }
+  ]
+}

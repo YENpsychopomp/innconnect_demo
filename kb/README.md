@@ -1,0 +1,59 @@
+# 知識庫後端（FastAPI）
+
+## 啟動
+
+```bash
+cd kb
+python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # macOS/Linux: .venv/bin/pip
+.venv/Scripts/python -m uvicorn app:app --port 8000                     # 預設 KB_MOCK=1（mock，斷網備案）
+```
+
+真實模式：
+
+```bash
+python ingest.py                     # docs/ → index/
+KB_MOCK=0 uvicorn app:app --port 8000
+```
+
+## 設定（`kb/.env`，已在 .gitignore，**不要 commit**）
+
+```
+OPENAI_BASE_URL=https://…/v1     # iAI 代理（OpenAI 相容）
+OPENAI_API_KEY=…
+LLM_MODEL=…                      # 用 python -c "import llm; print(llm.list_models())" 查可用模型
+EMBED_MODEL=…
+KB_MOCK=0
+KB_THRESHOLD_EMBED=0.45          # 由 eval/run_eval.py 調
+KB_THRESHOLD_LEX=0.55
+```
+
+| 項目 | 目前選擇 | 備註 |
+|---|---|---|
+| LLM | 待 iAI 金鑰 | 選定後填這裡 |
+| Embedding | 待 iAI 金鑰 | 選定後填這裡；換模型要重跑 `python ingest.py` |
+
+沒有金鑰時也能跑：檢索改用字詞比對（中文雙字組關鍵詞覆蓋率），回答改成「直接引用原句」，不改寫、不生成。
+
+## 檔案
+
+| 檔案 | 用途 |
+|---|---|
+| `app.py` | API（格式見 CONTRACT.md 第 6 節）；mock 路徑不要動 |
+| `config.py` | 讀 `.env` 與環境變數 |
+| `llm.py` | iAI 代理的 chat／embedding（只用 httpx） |
+| `ingest.py` | `docs/` 的 PDF／Markdown 切段（300–600 字，保留頁碼）→ `index/`（numpy + json） |
+| `retrieve.py` | 依 mode／filters 篩文件後檢索 |
+| `rag.py` | `/api/kb/query`：門檻 → 只根據段落生成、每個重點標 [n] → 出處；有快取 |
+| `eval/questions.json`、`eval/run_eval.py` | 10 題有答案、5 題沒答案，掃描門檻、算命中率 |
+
+## 文件（`docs/`）
+
+- 檔名＝doc_id，例如 `manual-b-15g.pdf`。每份要在 `docs/index.json` 登記 title、source（manual／course／store_qa）、audience（public／staff）、product_id、category。
+- 沒登記的檔案、檔名含 `draft` 的檔案（例如 `store_qa_draft.md`）不會被 ingest。門市問答要人確認後改名為 `store_qa.md` 才會進知識庫。
+- customer 模式只查 `audience=public`；有 `product_id` 時只查該產品的文件（加上標 public 的門市問答）。
+
+## 規則
+
+- 最高相似度低於門檻 → `found=false`，回固定句子（staff「不確定，請問專員。」、customer「這題我們請門市回覆您。」），不呼叫 LLM。
+- LLM 回 `NO_ANSWER`，或答案裡沒有任何 [n] 出處 → 也當 `found=false`。
+- LLM 呼叫失敗 → 退回引用原句，前端不會拿到 500。

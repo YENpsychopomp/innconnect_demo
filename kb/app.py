@@ -1,7 +1,8 @@
-"""揪厝邊 DEMO 知識庫後端（Claude B 負責）。
+"""揪厝邊 DEMO 知識庫後端。
 
-目前是 mock 模式：所有端點回傳 data/mock_kb.json 的內容，讓前端先能串接。
-Claude B 要把 MOCK=False 的路徑實作成真的檢索／推薦／出題評分，回應格式以 CONTRACT.md 第 6 節為準。
+KB_MOCK=1（預設）：所有端點回傳 web/src/data/mock_kb.json，是現場斷網的備案，不要弄壞。
+KB_MOCK=0：真的檢索／推薦／出題評分（rag.py、recommend.py、practice.py），回應格式以 CONTRACT.md 第 6 節為準。
+金鑰與模型放 kb/.env（不進 git），見 kb/README.md。
 
 啟動：uvicorn app:app --host 0.0.0.0 --port 8000
 部署：先 cd ../web && npm run build，本服務會一併提供 ../web/dist 靜態檔（同一個網址）。
@@ -16,10 +17,12 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+import config  # 先讀 kb/.env
+
 ROOT = Path(__file__).parent
-MOCK = os.getenv("KB_MOCK", "1") == "1"
+MOCK = config.MOCK
 MOCK_DATA = json.loads((ROOT.parent / "web/src/data/mock_kb.json").read_text(encoding="utf-8"))
-PRODUCTS_FILE = ROOT / "data/products.json"
+PRODUCTS_FILE = config.PRODUCTS_FILE
 if not PRODUCTS_FILE.exists():
     PRODUCTS_FILE = ROOT.parent / "web/src/data/products.json"
 
@@ -67,7 +70,8 @@ def kb_query(req: QueryReq):
         miss = any(k in req.query for k in q["not_found_keywords"])
         key = ("not_found_" if miss else "default_") + ("staff" if req.mode == "staff" else "customer")
         return {**q[key], "latency_ms": int((time.time() - t0) * 1000)}
-    raise NotImplementedError("Claude B：實作檢索＋生成，找不到時 found=false")
+    import rag
+    return rag.answer(req.query, req.mode, req.filters, req.top_k)
 
 
 @app.post("/api/kb/recommend")
