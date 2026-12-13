@@ -1,5 +1,7 @@
 # 揪厝邊・家電報平安｜可點擊原型
 
+> 只有一個人做的話：開一個 Claude，請它讀 `prompts/SOLO.md` 照著做，下面的分工說明可以略過。
+
 Git：https://github.com/YENpsychopomp/innconnect_demo.git
 
 ## 開工（人做，約 15 分鐘）
