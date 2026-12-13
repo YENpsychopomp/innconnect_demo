@@ -1,0 +1,47 @@
+{
+  "query": {
+    "default_staff": {
+      "found": true,
+      "answer": "一個人使用、每天用水量不大時，即熱式不需要整桶保溫，待機耗電較低；但需要 220V 專用迴路。儲熱式不用改電源，但會持續保溫，長期用電較高。建議先確認浴室外牆是否有 220V 迴路。",
+      "citations": [
+        { "doc_id": "manual-a-instant", "title": "品牌A 即熱式電熱水器 使用說明書", "source": "manual", "page": 6, "snippet": "本機須使用 220V 專用迴路…" },
+        { "doc_id": "manual-b-15g", "title": "品牌B 15加侖儲熱式 使用說明書", "source": "manual", "page": 12, "snippet": "保溫狀態下每日耗電約…" }
+      ],
+      "latency_ms": 0
+    },
+    "default_customer": {
+      "found": true,
+      "answer": "調整溫度的步驟：\n1. 按一下面板上的「溫度」鍵。\n2. 用「＋」「－」調到想要的溫度，建議 50–55 度。\n3. 放著不動 5 秒就會自動儲存。",
+      "citations": [
+        { "doc_id": "manual-b-15g", "title": "品牌B 15加侖儲熱式 使用說明書", "source": "manual", "page": 8, "snippet": "溫度設定：按溫度鍵後以＋／－調整…" }
+      ],
+      "latency_ms": 0
+    },
+    "not_found_staff": { "found": false, "answer": "不確定，請問專員。", "citations": [], "latency_ms": 0 },
+    "not_found_customer": { "found": false, "answer": "這題我們請門市回覆您。", "citations": [], "latency_ms": 0 },
+    "not_found_keywords": ["保險", "退貨", "股票", "颱風"]
+  },
+  "recommend": {
+    "candidates": [
+      { "product_id": "wh-a-instant", "name": "[品牌 A] 即熱式電熱水器", "reason": "獨居、浴室外牆空間小", "cautions": ["需確認 220V 專用迴路"], "price": 12900,
+        "citations": [{ "doc_id": "manual-a-instant", "title": "品牌A 說明書 安裝條件", "source": "manual", "page": 6, "snippet": "" }] },
+      { "product_id": "wh-b-15g", "name": "[品牌 B] 15 加侖儲熱式", "reason": "不用改電源，價格在預算內", "cautions": ["保溫耗電較高"], "price": 15800,
+        "citations": [{ "doc_id": "manual-b-15g", "title": "品牌B 說明書 規格表", "source": "manual", "page": 3, "snippet": "" }] },
+      { "product_id": "wh-c-gas-fe", "name": "[品牌 C] 強制排氣瓦斯熱水器", "reason": "若家中有瓦斯管線可考慮", "cautions": ["需確認排氣位置"], "price": 17500,
+        "citations": [{ "doc_id": "course-c-2026-10", "title": "廠商課程 2026/10", "source": "course", "snippet": "" }] }
+    ]
+  },
+  "practice": {
+    "questions": [
+      { "persona": "顧客的媽媽", "question": "儲熱式跟即熱式哪個比較省電？我一個人住。" },
+      { "persona": "顧客的媽媽", "question": "換新的要不要改電線？會不會很麻煩？" },
+      { "persona": "顧客（子女）", "question": "舊的熱水器不是在全國買的，你們也會幫忙拆嗎？" }
+    ],
+    "grade": {
+      "score": 2,
+      "feedback": "有說明耗電差異，但沒有提醒即熱式需要 220V 專用迴路，顧客可能裝了才發現要改電。",
+      "reference_answer": "一個人住、用水量不大，即熱式比較省電，因為不用整桶保溫；但它需要 220V 專用迴路，我們會先派技師確認您家浴室外牆的電路。如果不想改電源，儲熱式也可以，只是保溫會多一點電費。",
+      "citations": [{ "doc_id": "manual-a-instant", "title": "品牌A 說明書 安裝條件", "source": "manual", "page": 6, "snippet": "" }]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+web/dist/
+__pycache__/
+*.pyc
+.env
+.venv/
+# 原始資料集很大，不進 git；只提交處理後的小 JSON
+analysis/raw/
+kb/index/
+kb/cache/
+.DS_Store

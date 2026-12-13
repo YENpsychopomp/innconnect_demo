@@ -1,0 +1,28 @@
+{
+  "household_id": "h-tainan-001",
+  "label": "媽媽家・台南市（家人共享）",
+  "store": { "id": "minzu", "name": "民族店" },
+  "payer": { "name": "林志豪", "nickname": "阿豪", "age": 32, "city": "台北" },
+  "user": { "name": "陳秀琴", "nickname": "秀琴阿姨", "age": 64, "city": "台南", "living": "獨居" },
+  "technician": { "name": "陳先生", "note": "民族店固定技師，每年由同一位到府" },
+  "appliances": [
+    { "id": "ac-living", "name": "客廳冷氣", "category": "air_conditioner", "year": 2019,
+      "bought_at_quanguo": true, "free_warranty_until": "2027-03", "plug": false,
+      "maintain": true, "visit_result": "清洗完成，冷房正常" },
+    { "id": "ac-master", "name": "主臥冷氣", "category": "air_conditioner", "year": 2019,
+      "bought_at_quanguo": true, "free_warranty_until": "2027-03", "plug": false,
+      "maintain": true, "visit_result": "清洗完成，排水略慢已處理" },
+    { "id": "fridge", "name": "冰箱", "category": "fridge", "year": 2014,
+      "bought_at_quanguo": false, "free_warranty_until": null, "plug": true,
+      "maintain": false, "status": "evaluate", "visit_result": "已用 12 年，門封條老化；修理約 NT$1,500，換新可用換機金" },
+    { "id": "water-heater", "name": "熱水器", "category": "water_heater", "year": 2015,
+      "bought_at_quanguo": false, "free_warranty_until": null, "plug": false,
+      "maintain": false, "status": "replace", "visit_result": "已用 11 年，加熱變慢、外殼鏽蝕，入冬前更換較安心" },
+    { "id": "rice-cooker", "name": "電鍋", "category": "small", "year": 2022,
+      "bought_at_quanguo": true, "free_warranty_until": "2027-06", "plug": true,
+      "maintain": false }
+  ],
+  "trade_in_credit_initial": 600,
+  "last_checkup": "2026-03-08",
+  "now_year": 2026
+}

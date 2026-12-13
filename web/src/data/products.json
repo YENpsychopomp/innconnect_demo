@@ -1,0 +1,17 @@
+[
+  { "product_id": "wh-a-instant", "category": "water_heater", "name": "[品牌 A] 即熱式電熱水器",
+    "type": "instant_electric", "price": 12900, "public": true,
+    "pros": ["體積小，適合浴室外牆空間小", "不需儲水，待機耗電低"],
+    "requires": ["220V 專用迴路"], "fit": { "users_max": 2 },
+    "doc_ids": ["manual-a-instant"] },
+  { "product_id": "wh-b-15g", "category": "water_heater", "name": "[品牌 B] 15 加侖儲熱式電熱水器",
+    "type": "storage_electric", "price": 15800, "public": true,
+    "pros": ["不用改電源", "價格在預算內"], "cons": ["保溫耗電較高"],
+    "requires": [], "fit": { "users_max": 3 },
+    "doc_ids": ["manual-b-15g"] },
+  { "product_id": "wh-c-gas-fe", "category": "water_heater", "name": "[品牌 C] 強制排氣瓦斯熱水器",
+    "type": "gas_forced_exhaust", "price": 17500, "public": true,
+    "pros": ["家中已有瓦斯管線時運轉成本低"], "requires": ["瓦斯管線", "確認排氣位置"],
+    "fit": { "users_max": 4 },
+    "doc_ids": ["course-c-2026-10"] }
+]

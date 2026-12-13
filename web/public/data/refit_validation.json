@@ -1,0 +1,13 @@
+{
+  "placeholder": true,
+  "note": "佔位。Claude C 會用 REFIT 異常標註子集的實際驗證結果覆蓋。placeholder=true 時不得在畫面或計畫書引用任何數字。",
+  "dataset": "REFIT + annotated load anomalies (Houses 1, 10, 16, 18, 20)",
+  "rule": { "metric": "duty", "baseline": "同月份前一年；沒有時用前 28 天", "k_sigma": 2, "consecutive_days": 3 },
+  "tuned_on": null,
+  "tested_on": [],
+  "labeled_events": null,
+  "detected_events": null,
+  "recall": null,
+  "false_alarms_per_month": null,
+  "limitations": []
+}

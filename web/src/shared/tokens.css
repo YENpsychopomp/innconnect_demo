@@ -1,0 +1,41 @@
+:root {
+  --teal: #1D6B66; --teal-soft: #E3EFEE;
+  --amber: #B4581E; --amber-soft: #FBEDE3;
+  --red: #B3261E; --red-soft: #FBE4E2;
+  --ink: #1F2321; --ink-2: #5A605D; --line: #DADDDB;
+  --bg: #F3F3F1; --surface: #FFFFFF;
+  --radius: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body { font-family: var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; }
+
+.btn { border: 0; border-radius: 12px; padding: 14px 18px; font-weight: 600; }
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-ghost { background: #fff; color: var(--teal); border: 1.5px solid var(--teal); }
+.tag { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+.tag-ok { background: var(--teal-soft); color: var(--teal); }
+.tag-warn { background: var(--amber-soft); color: var(--amber); }
+.tag-bad { background: var(--red-soft); color: var(--red); }
+.card { background: var(--surface); border-radius: var(--radius); padding: 16px; }
+.muted { color: var(--ink-2); }
+
+/* 手機外框：桌機顯示外框，手機直接全螢幕 */
+.phone-stage { min-height: 100%; display: flex; justify-content: center; align-items: flex-start; padding: 24px 0 96px; }
+.phone { width: 390px; min-height: 844px; background: var(--bg); border-radius: 40px; border: 10px solid #1F2321; overflow: hidden; position: relative; }
+.phone-inner { height: 824px; overflow-y: auto; }
+@media (max-width: 500px) {
+  .phone-stage { padding: 0 0 72px; display: block; }
+  .phone { width: 100%; min-height: 100vh; border: 0; border-radius: 0; }
+  .phone-inner { height: auto; }
+}
+
+/* 展示控制列 */
+.demobar { position: fixed; left: 0; right: 0; bottom: 0; background: #1F2321; color: #fff; font-size: 13px;
+  display: flex; gap: 8px; align-items: center; padding: 8px 12px; z-index: 50; overflow-x: auto; white-space: nowrap; }
+.demobar button { background: #3A403D; color: #fff; border: 0; border-radius: 8px; padding: 6px 10px; }
+.demobar button[aria-current="true"] { background: var(--teal); }
+.demobar .hide { margin-left: auto; }

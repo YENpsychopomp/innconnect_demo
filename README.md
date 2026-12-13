@@ -1,0 +1,74 @@
+# 揪厝邊・家電報平安｜可點擊原型
+
+Git：https://github.com/YENpsychopomp/innconnect_demo.git
+
+## 開工（人做，約 15 分鐘）
+
+這個壓縮檔裡已經有初始化好的 git repo（含 `.git`），remote 指向上面的網址，`main`、`a-customer`、`b-kb`、`c-staff` 四個 branch 都已建立。解壓縮後推上去：
+
+```bash
+cd juchobian-demo
+git push -u origin main a-customer b-kb c-staff
+```
+
+接著為三個 Claude 各建一個 worktree，彼此不會互相干擾：
+
+```bash
+git worktree add ../demo-a a-customer
+git worktree add ../demo-b b-kb
+git worktree add ../demo-c c-staff
+```
+
+在三個資料夾各開一個 Claude，第一句話貼上：
+
+- `../demo-a`：「請讀 prompts/A_customer.md 並開始。」
+- `../demo-b`：「請讀 prompts/B_kb.md 並開始。」，再提供 iAI 的 `OPENAI_BASE_URL`、`OPENAI_API_KEY`（請它寫進 `kb/.env`，不要 commit）
+- `../demo-c`：「請讀 prompts/C_staff.md 並開始。」
+
+三個 Claude 改的目錄完全不重疊，各自 push 到自己的 branch。合併時在 GitHub 開 PR 到 `main`，或在本機執行：
+
+```bash
+git checkout main && git merge a-customer b-kb c-staff && git push
+```
+
+其他組員加入時：
+
+```bash
+git clone https://github.com/YENpsychopomp/innconnect_demo.git
+```
+
+## 本機執行
+
+```bash
+cd web && npm install && npm run dev          # http://localhost:5173
+cd kb && pip install -r requirements.txt && uvicorn app:app --port 8000   # 後端（預設 mock）
+```
+
+## 部署（單一網址）
+
+```bash
+cd web && npm run build
+cd ../kb && KB_MOCK=0 uvicorn app:app --host 0.0.0.0 --port 8000
+```
+
+後端會一併提供前端頁面。把網址做成 QR 碼，放進計畫書 4.6。
+
+## 時程（截止 12/16（三）12:00）
+
+| 時間 | 人 | Claude A | Claude B | Claude C |
+|---|---|---|---|---|
+| 12/13（日） | push repo、給 iAI 金鑰；下載 3–5 份真實熱水器說明書放 `kb/docs/`；決定 products.json 要用哪幾個真實型號 | P0：App 首頁、預約、報告、LINE | ingest、`/query`、`/products` | P0：事前準備頁、AI 練習（先用 mock） |
+| 12/13 22:00 | **檢查點 1**：合併三個 branch，用 mock 走完腳本 1–5 | | | |
+| 12/14（一） | 審 B 草擬的門市問答；準備部署主機與網址；確認 ENERTALK 授權 | P1：門市看板、單台家電頁 | `/recommend`、出題評分、調門檻 | P1：產品 QR 頁；改接真實 API；有空就開始 P2 資料處理 |
+| 12/14 22:00 | **檢查點 2**：部署上線，用手機實測全部腳本 | | | |
+| 12/15（二） | 錄 3 分鐘備用影片；截圖更新計畫書圖 5、圖 6；在 4.6 加網址、QR 碼與 REFIT 驗證數字 | P2：冰箱插座曲線、修 bug | `warm_cache.py` 預熱展示題 | P2：ENERTALK 曲線、REFIT 驗證 |
+| 12/15 22:00 | **程式凍結** | | | |
+| 12/16（三）上午 | Word 最後檢查（≤15 頁、標楷體 12 級、檔名＝報名序號），**10:00 前送出** | | | |
+
+P2 如果 12/15 下午還沒完成，就放棄，不要影響凍結時間。
+
+## 計畫書要補的參考資料（有用到才加；參考資料不計入 15 頁）
+
+- Murray, D., Stankovic, L., & Stankovic, V. (2017). An electrical load measurements dataset of United Kingdom households from a two-year longitudinal study. *Scientific Data*, 4, 160122.
+- Rashid, H., et al. (2019). REFIT 負載異常標註資料集與其 ICASSP 2019 論文（以 Strathclyde 資料頁上標示的完整書目為準）。
+- Shin, C., et al. (2019). The ENERTALK dataset, 15 Hz electricity consumption data from 22 houses in Korea. *Scientific Data*, 6, 193.

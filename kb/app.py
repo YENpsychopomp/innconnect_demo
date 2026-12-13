@@ -1,0 +1,109 @@
+"""揪厝邊 DEMO 知識庫後端（Claude B 負責）。
+
+目前是 mock 模式：所有端點回傳 data/mock_kb.json 的內容，讓前端先能串接。
+Claude B 要把 MOCK=False 的路徑實作成真的檢索／推薦／出題評分，回應格式以 CONTRACT.md 第 6 節為準。
+
+啟動：uvicorn app:app --host 0.0.0.0 --port 8000
+部署：先 cd ../web && npm run build，本服務會一併提供 ../web/dist 靜態檔（同一個網址）。
+"""
+import json
+import os
+import time
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+ROOT = Path(__file__).parent
+MOCK = os.getenv("KB_MOCK", "1") == "1"
+MOCK_DATA = json.loads((ROOT.parent / "web/src/data/mock_kb.json").read_text(encoding="utf-8"))
+PRODUCTS_FILE = ROOT / "data/products.json"
+if not PRODUCTS_FILE.exists():
+    PRODUCTS_FILE = ROOT.parent / "web/src/data/products.json"
+
+app = FastAPI(title="juchobian-kb")
+
+
+class QueryReq(BaseModel):
+    query: str
+    mode: str = "staff"            # staff | customer
+    filters: dict[str, str] = {}
+    top_k: int = 5
+
+
+class RecommendReq(BaseModel):
+    category: str
+    context: dict = {}
+
+
+class PracticeQReq(BaseModel):
+    scenario_id: str = "heater-tainan"
+    index: int = 1
+
+
+class PracticeGradeReq(BaseModel):
+    question: str
+    answer: str
+
+
+@app.get("/api/health")
+def health():
+    return {"ok": True, "mode": "mock" if MOCK else "live"}
+
+
+@app.get("/api/products")
+def products(category: str | None = None):
+    items = json.loads(PRODUCTS_FILE.read_text(encoding="utf-8"))
+    return [p for p in items if category is None or p["category"] == category]
+
+
+@app.post("/api/kb/query")
+def kb_query(req: QueryReq):
+    t0 = time.time()
+    if MOCK:
+        q = MOCK_DATA["query"]
+        miss = any(k in req.query for k in q["not_found_keywords"])
+        key = ("not_found_" if miss else "default_") + ("staff" if req.mode == "staff" else "customer")
+        return {**q[key], "latency_ms": int((time.time() - t0) * 1000)}
+    raise NotImplementedError("Claude B：實作檢索＋生成，找不到時 found=false")
+
+
+@app.post("/api/kb/recommend")
+def kb_recommend(req: RecommendReq):
+    if MOCK:
+        return MOCK_DATA["recommend"]
+    raise NotImplementedError("Claude B：依商品表＋家的履歷產生候選機型，每筆附出處")
+
+
+@app.post("/api/kb/practice/question")
+def practice_question(req: PracticeQReq):
+    qs = MOCK_DATA["practice"]["questions"]
+    if MOCK:
+        q = qs[(req.index - 1) % len(qs)]
+        return {"index": req.index, "total": len(qs), **q}
+    raise NotImplementedError("Claude B：由知識庫內容產生顧客會問的問題")
+
+
+@app.post("/api/kb/practice/grade")
+def practice_grade(req: PracticeGradeReq):
+    if MOCK:
+        return MOCK_DATA["practice"]["grade"]
+    raise NotImplementedError("Claude B：對照知識庫評分 1–3，給回饋與參考答案（附出處）")
+
+
+@app.exception_handler(NotImplementedError)
+def not_impl(_: Request, exc: NotImplementedError):
+    return JSONResponse(status_code=501, content={"error": str(exc)})
+
+
+# ---- 前端靜態檔（部署用；SPA 路由一律回 index.html）----
+DIST = ROOT.parent / "web/dist"
+if DIST.exists():
+    app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
+
+    @app.get("/{full_path:path}")
+    def spa(full_path: str):
+        f = DIST / full_path
+        return FileResponse(f if f.is_file() else DIST / "index.html")
