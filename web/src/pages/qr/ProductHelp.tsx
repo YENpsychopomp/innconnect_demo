@@ -1,5 +1,125 @@
-import Placeholder from '../../shared/Placeholder';
+import { useEffect, useState, type FormEvent } from 'react';
+import { useParams } from 'react-router-dom';
+import productsSeed from '../../data/products.json';
+import { kbQuery } from '../../shared/api';
+import { useDemo } from '../../shared/demoStore';
+import type { KbAnswer } from '../../shared/types';
+import { SEASON_YEAR } from '../customer/components/story';
+import { citeText } from '../staff/components/Citations';
+import { VISIT } from '../staff/scenario';
+import './qr.css';
 
+interface Product { product_id: string; category: string; name: string }
+
+const CATEGORY_LABEL: Record<string, string> = { water_heater: '熱水器', air_conditioner: '冷氣', fridge: '冰箱' };
+const COMMON = ['怎麼調溫度？', '怎麼開機、關機？', '出現錯誤燈怎麼辦？', '多久要保養一次？'];
+
+/** 商品資料先用前端內建的，後端有更新版（真實型號）時換成後端的 */
+function useProduct(id: string | undefined): Product | undefined {
+  const [list, setList] = useState<Product[]>(productsSeed as Product[]);
+  useEffect(() => {
+    let alive = true;
+    fetch('/api/products').then(r => (r.ok ? r.json() : null)).then(d => { if (alive && Array.isArray(d) && d.length) setList(d); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  return list.find(p => p.product_id === id);
+}
+
+/** 答案裡的 [1] 改成小小的上標，長輩讀起來不卡 */
+function AnswerText({ text }: { text: string }) {
+  const parts = text.split(/\[(\d+)\]/);
+  return <p className="q-answer">{parts.map((p, i) => (i % 2 ? <sup key={i}>[{p}]</sup> : p))}</p>;
+}
+
+function Answer({ ans, storeName }: { ans: KbAnswer; storeName: string }) {
+  const [notified, setNotified] = useState(false);
+  if (!ans.found || ans.citations.length === 0) {
+    return (
+      <div className="q-store" role="status">
+        <b>這題我們請門市回覆您</b>
+        <p style={{ margin: '6px 0 0' }}>說明書裡查不到，不亂回答。按下面的按鈕，{storeName}會打電話給您。</p>
+        {notified
+          ? <div className="q-done">已通知{storeName}，門市會在營業時間內聯絡您。（示意）</div>
+          : <button className="btn q-btn" onClick={() => setNotified(true)}>一鍵請門市聯絡我</button>}
+      </div>
+    );
+  }
+  return (
+    <>
+      <AnswerText text={ans.answer} />
+      <p className="q-src">出處：{ans.citations.map((c, i) => `[${i + 1}] ${citeText(c)}`).join('；')}</p>
+    </>
+  );
+}
+
+function Op({ q, productId, storeName }: { q: string; productId: string; storeName: string }) {
+  const [open, setOpen] = useState(false);
+  const [ans, setAns] = useState<KbAnswer | null>(null);
+  const toggle = () => {
+    setOpen(o => !o);
+    if (!ans) kbQuery(q, 'customer', { product_id: productId }).then(setAns);
+  };
+  return (
+    <section className="q-op">
+      <button onClick={toggle} aria-expanded={open}>{q}<span aria-hidden>{open ? '－' : '＋'}</span></button>
+      {open && <div className="q-body">{ans ? <Answer ans={ans} storeName={storeName} /> : <p className="q-loading">查說明書中…</p>}</div>}
+    </section>
+  );
+}
+
+/** /qr/:productId 長輩掃新家電上的 QR 碼 */
 export default function ProductHelp() {
-  return <Placeholder title="產品 QR 碼・使用教學" owner="Claude C" spec="依 productId 顯示產品名稱、圖文教學步驟、常見問題；長輩可直接提問（kbQuery customer + product_id），找不到時一鍵轉門市。字級 18px 以上。" />;
+  const { productId } = useParams();
+  const { household } = useDemo();
+  const product = useProduct(productId);
+  const store = household.store.name;
+  const [q, setQ] = useState('');
+  const [asked, setAsked] = useState('');
+  const [ans, setAns] = useState<KbAnswer | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  if (!product || !productId) {
+    return (
+      <main className="q-page">
+        <h1 className="q-title">找不到這個產品</h1>
+        <p className="q-sub">QR 碼可能貼錯了。請打電話給{store}，我們幫您查。</p>
+      </main>
+    );
+  }
+
+  const label = CATEGORY_LABEL[product.category] ?? '家電';
+  const bought = `${SEASON_YEAR}/${VISIT.when.match(/\d+\/\d+/)?.[0] ?? ''}`;
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const t = q.trim();
+    if (!t || busy) return;
+    setBusy(true); setAsked(t); setAns(null);
+    setAns(await kbQuery(t, 'customer', { product_id: productId }));
+    setBusy(false);
+  };
+
+  return (
+    <main className="q-page">
+      <p className="q-brand">全國電子・使用教學</p>
+      <h1 className="q-title">{product.name}</h1>
+      <p className="q-sub">這是您 {bought} 在{store}購買的{label}</p>
+
+      <h2 className="q-h2">常見操作</h2>
+      {COMMON.map(x => <Op key={x} q={x} productId={productId} storeName={store} />)}
+
+      <h2 className="q-h2">直接問問題</h2>
+      <form className="q-ask" onSubmit={submit}>
+        <textarea value={q} onChange={e => setQ(e.target.value)} placeholder="例如：洗澡水不夠熱怎麼辦？" aria-label="輸入您的問題" />
+        <button className="btn btn-primary q-btn" disabled={busy || !q.trim()}>{busy ? '查詢中…' : '送出問題'}</button>
+      </form>
+      {ans && (
+        <div className="q-card">
+          <p className="muted" style={{ margin: '0 0 6px', fontSize: 16 }}>您問：{asked}</p>
+          <Answer key={asked} ans={ans} storeName={store} />
+        </div>
+      )}
+
+      <p className="q-foot">答案都來自這台{label}的說明書與門市資料；查不到的問題，會轉給{store}回覆，不會亂猜。</p>
+    </main>
+  );
 }

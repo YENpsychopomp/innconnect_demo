@@ -1,0 +1,45 @@
+/* 門市看板（寬版）。只用 shared/tokens.css 的變數。 */
+.d-page { max-width: 1280px; margin: 0 auto; padding: 28px 32px 96px; font-size: 15px; line-height: 1.55; }
+.d-eyebrow { margin: 0; font-size: 13px; color: var(--ink-2); }
+.d-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 20px; }
+.d-head h1 { margin: 0; font-size: 26px; }
+.d-flag { font-size: 13px; font-weight: 700; color: var(--amber); background: var(--amber-soft); padding: 6px 12px; border-radius: 999px; }
+
+.d-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.d-tile { background: var(--surface); border-radius: var(--radius); padding: 16px 18px; }
+.d-tile small { display: block; font-size: 13px; color: var(--ink-2); }
+.d-tile b { display: block; font-size: 30px; line-height: 1.25; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.d-tile span { font-size: 13px; color: var(--ink-2); }
+.d-tile.amber { background: var(--amber-soft); }
+.d-tile.amber b { color: var(--ink); }
+.d-meter { height: 8px; background: var(--teal-soft); border-radius: 4px; overflow: hidden; margin: 6px 0; }
+.d-meter i { display: block; height: 100%; background: var(--teal); border-radius: 4px; }
+
+.d-grid2 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.d-card { background: var(--surface); border-radius: var(--radius); padding: 18px; }
+.d-card h2 { font-size: 16px; margin: 0 0 10px; }
+.d-note { font-size: 12px; color: var(--ink-2); margin: 8px 0 0; }
+.d-big { font-size: 30px; font-weight: 700; margin: 0 0 6px; }
+.d-list { list-style: none; padding: 0; margin: 0; }
+.d-list li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); }
+
+.d-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.d-chart g[tabindex]:focus { outline: none; }
+.d-grid { stroke: var(--line); stroke-width: 1; }
+.d-base { stroke: #9AA19D; stroke-width: 1; }
+.d-axis { font-size: 12px; fill: var(--ink-2); }
+.d-bar { fill: var(--teal); }
+.d-bar.on { fill: #134B47; }
+.d-ref { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.d-ref-label { font-size: 12px; fill: var(--ink-2); }
+.d-tip rect { fill: var(--ink); }
+.d-tip text { font-size: 13px; fill: #fff; }
+.d-tip text.sub { fill: #C9CFCC; font-size: 12px; }
+.d-table { margin-top: 8px; font-size: 13px; }
+.d-table summary { cursor: pointer; color: var(--teal); }
+.d-table table { border-collapse: collapse; margin-top: 6px; width: 100%; display: block; overflow-x: auto; }
+.d-table th, .d-table td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.d-table th:first-child, .d-table td:first-child { text-align: left; }
+
+@media (max-width: 1000px) { .d-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .d-grid2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .d-page { padding: 20px 16px 96px; } .d-tiles { grid-template-columns: minmax(0, 1fr); } .d-head h1 { font-size: 21px; } }

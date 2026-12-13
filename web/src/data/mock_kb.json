@@ -19,7 +19,9 @@
     },
     "not_found_staff": { "found": false, "answer": "不確定，請問專員。", "citations": [], "latency_ms": 0 },
     "not_found_customer": { "found": false, "answer": "這題我們請門市回覆您。", "citations": [], "latency_ms": 0 },
-    "not_found_keywords": ["保險", "退貨", "股票", "颱風"]
+    "not_found_keywords": ["保險", "退貨", "股票", "颱風"],
+    "staff_keywords": ["省電", "耗電", "電費", "即熱", "儲熱", "220", "電源", "迴路", "改電"],
+    "customer_keywords": ["溫度", "調溫", "幾度", "太燙", "不夠熱"]
   },
   "recommend": {
     "candidates": [

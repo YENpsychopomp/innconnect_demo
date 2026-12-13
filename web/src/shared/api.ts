@@ -21,8 +21,11 @@ async function post<T>(path: string, body: unknown, fallback: () => T, timeoutMs
 
 export function kbQuery(query: string, mode: 'staff' | 'customer', filters: Record<string, string> = {}): Promise<KbAnswer> {
   return post<KbAnswer>('/api/kb/query', { query, mode, filters, top_k: 5 }, () => {
+    // 離線 mock：只有問到 mock 答案涵蓋的主題才回答，其他一律「請問專員／請門市回覆」，不答非所問
     const q = mock.query;
-    if (q.not_found_keywords.some(k => query.includes(k))) return (mode === 'staff' ? q.not_found_staff : q.not_found_customer) as KbAnswer;
+    const has = (ks: string[]) => ks.some(k => query.includes(k));
+    const topic = mode === 'staff' ? q.staff_keywords : q.customer_keywords;
+    if (has(q.not_found_keywords) || !has(topic)) return (mode === 'staff' ? q.not_found_staff : q.not_found_customer) as KbAnswer;
     return (mode === 'staff' ? q.default_staff : q.default_customer) as KbAnswer;
   });
 }

@@ -64,7 +64,7 @@ stage: "reminder" → "booked" → "grouped" → "visited"
 
 - `web/src/data/household.json`：秀琴阿姨家的 5 台家電（與計畫書圖 5 一致）
 - `web/src/data/products.json`：熱水器候選商品（品牌 A/B/C 示意，B 可以擴充到 6–9 台，但要改在 `kb/data/products.json`，前端由 API 取）
-- `web/src/data/mock_kb.json`：後端還沒好之前的假回應，C 可以先用
+- `web/src/data/mock_kb.json`：後端還沒好之前的假回應，C 可以先用。`/query` 的 mock 只在問題含 `staff_keywords`／`customer_keywords` 時回 `default_*`，其他（或含 `not_found_keywords`）一律回 `not_found_*`，離線時不答非所問。前端 `shared/api.ts` 與後端 `KB_MOCK=1` 規則相同。
 
 ## 6. API（B 實作，A／C 呼叫；前端一律透過 `shared/api.ts`，它會在後端掛掉時自動用 mock）
 
@@ -143,3 +143,9 @@ DEMO 的冰箱頁用公開資料集的真實量測，不用手捏的曲線。兩
 - `fridge_enertalk.json` 的格式：`source`、`fridge_type`（fixed_speed | inverter）、`metric`（duty | kwh）、`baseline { method, days, mean, std }`、`rule { k_sigma, consecutive_days }`、`days[] { date, kwh, duty, flag }`。欄位名稱不可改。
 - 畫面文字只能說「比平常吃力」，不能說是哪個零件故障，也不預測壽命（與計畫書 4.4 一致）。
 - 冰箱頁底部要列出資料來源：ENERTALK（Shin et al., 2019）；驗證數字的來源：REFIT（Murray et al., 2017）與異常標註子集（Rashid et al., ICASSP 2019）。
+
+## 11. 變更紀錄（單人模式，見 prompts/SOLO.md）
+
+| 日期 | 變更 | 影響 |
+|---|---|---|
+| 12/13 | `mock_kb.json` 新增 `staff_keywords`、`customer_keywords`；`shared/api.ts` 與 `kb/app.py` 的 mock 改為「主題相符才回 mock 答案，否則 not_found」 | 只影響離線／mock 行為；API 格式不變 |
