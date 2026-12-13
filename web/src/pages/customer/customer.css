@@ -91,3 +91,28 @@
 .c-enter { animation: c-in .35s ease-out; }
 @keyframes c-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (max-width: 500px) { .c-line { min-height: calc(100vh - 72px); } }
+
+/* 冰箱插座（P2） */
+.c-placeholder { display: inline-block; margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--amber); background: var(--amber-soft); padding: 3px 10px; border-radius: 999px; }
+.c-alert { background: var(--red-soft); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.c-alert b { color: var(--red); font-size: 16px; }
+.c-alert p { margin: 4px 0 0; font-size: 14px; color: var(--ink); }
+.c-plot { width: 100%; height: auto; display: block; overflow: visible; }
+.c-plot .band { fill: #E6E8E6; }
+.c-plot .mean { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.c-plot .line { fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; }
+.c-plot .pt { fill: var(--teal); stroke: var(--surface); stroke-width: 2; }
+.c-plot .pt.flag { fill: var(--red); }
+.c-plot .ax { font-size: 10px; fill: var(--ink-2); }
+.c-plot g[tabindex]:focus { outline: none; }
+.c-plot .tip rect { fill: var(--ink); }
+.c-plot .tip text { font-size: 11px; fill: #fff; }
+.c-plot .tip text.sub { fill: #C9CFCC; }
+.c-legend { font-size: 12px; color: var(--ink-2); margin: 6px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.c-legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--teal); }
+.c-legend .dot.flag { background: var(--red); }
+.c-table { margin-top: 6px; font-size: 13px; }
+.c-table summary { cursor: pointer; color: var(--teal); }
+.c-table table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.c-table th, .c-table td { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+.c-table th:first-child, .c-table td:first-child { text-align: left; }

@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { useDemo, warrantyLabel } from '../../shared/demoStore';
 import { PRICE, ntd } from '../../shared/pricing';
+import FridgePlug from './components/FridgePlug';
 import TopBar from './components/TopBar';
 import { ageOf, applianceTag, fullDate, reportTag } from './components/story';
 import './customer.css';
@@ -47,7 +48,9 @@ export default function ApplianceDetail() {
           </section>
         )}
 
-        {a.plug && (
+        {a.plug && a.category === 'fridge' && <FridgePlug inWarranty={!!w} />}
+
+        {a.plug && a.category !== 'fridge' && (
           <section className="card">
             <b>智慧插座：監測中</b>
             <p className="muted" style={{ margin: '4px 0 0', fontSize: 14 }}>
