@@ -44,6 +44,9 @@ KB_THRESHOLD_LEX=0.55
 | `ingest.py` | `docs/` 的 PDF／Markdown 切段（300–600 字，保留頁碼）→ `index/`（numpy + json） |
 | `retrieve.py` | 依 mode／filters 篩文件後檢索 |
 | `rag.py` | `/api/kb/query`：門檻 → 只根據段落生成、每個重點標 [n] → 出處；有快取 |
+| `recommend.py` | `/api/kb/recommend`：規則篩商品（人數、預算、空間）→ LLM 依該商品文件寫 reason／cautions；出處只來自該商品的 doc_ids |
+| `practice.py` | `/api/kb/practice/question`、`/grade`：依知識庫段落出口語題、1–3 分評分，參考答案附出處 |
+| `warm_cache.py` | 預熱展示腳本會問的題目、候選機型、練習題，存 `cache/`（現場網路慢時的保險） |
 | `eval/questions.json`、`eval/run_eval.py` | 10 題有答案、5 題沒答案，掃描門檻、算命中率 |
 
 ## 文件（`docs/`）

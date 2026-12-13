@@ -79,7 +79,8 @@ def kb_query(req: QueryReq):
 def kb_recommend(req: RecommendReq):
     if MOCK:
         return MOCK_DATA["recommend"]
-    raise NotImplementedError("Claude B：依商品表＋家的履歷產生候選機型，每筆附出處")
+    import recommend
+    return recommend.recommend(req.category, req.context)
 
 
 @app.post("/api/kb/practice/question")
@@ -88,14 +89,16 @@ def practice_question(req: PracticeQReq):
     if MOCK:
         q = qs[(req.index - 1) % len(qs)]
         return {"index": req.index, "total": len(qs), **q}
-    raise NotImplementedError("Claude B：由知識庫內容產生顧客會問的問題")
+    import practice
+    return practice.question(req.scenario_id, req.index)
 
 
 @app.post("/api/kb/practice/grade")
 def practice_grade(req: PracticeGradeReq):
     if MOCK:
         return MOCK_DATA["practice"]["grade"]
-    raise NotImplementedError("Claude B：對照知識庫評分 1–3，給回饋與參考答案（附出處）")
+    import practice
+    return practice.grade(req.question, req.answer)
 
 
 @app.exception_handler(NotImplementedError)
