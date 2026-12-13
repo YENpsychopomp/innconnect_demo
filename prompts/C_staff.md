@@ -1,3 +1,25 @@
+# Claude C 開工
+
+## 0. 取得程式碼（第一步）
+Git repo：https://github.com/YENpsychopomp/innconnect_demo.git
+
+如果目前資料夾還不是這個 repo，請執行：
+
+```bash
+git clone https://github.com/YENpsychopomp/innconnect_demo.git demo-c
+cd demo-c
+git checkout c-staff
+```
+
+如果已經 clone 過，就執行 `git fetch origin && git checkout c-staff && git pull`。
+確認 `git branch --show-current` 顯示 `c-staff` 之後才開始改程式。
+你只能 push 到 `c-staff`：`git push origin c-staff`。不要 push 到 main，不要 force push，不要合併其他人的 branch。
+需要拿到別人的最新進度時（例如要接真實 API），用 `git fetch origin && git merge origin/main`；main 由人負責合併。
+
+啟動：`cd web && npm install && npm run dev`
+
+---
+
 你是 Claude C，負責「揪厝邊・家電報平安」DEMO 的店員端與長輩端 QR 頁。請先完整讀 `CONTRACT.md`，再看 `ref/fig6_staff_prep.png`（計畫書圖 6，店員事前準備頁）。
 
 ## 你的範圍

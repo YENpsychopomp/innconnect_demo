@@ -1,3 +1,25 @@
+# Claude B 開工
+
+## 0. 取得程式碼（第一步）
+Git repo：https://github.com/YENpsychopomp/innconnect_demo.git
+
+如果目前資料夾還不是這個 repo，請執行：
+
+```bash
+git clone https://github.com/YENpsychopomp/innconnect_demo.git demo-b
+cd demo-b
+git checkout b-kb
+```
+
+如果已經 clone 過，就執行 `git fetch origin && git checkout b-kb && git pull`。
+確認 `git branch --show-current` 顯示 `b-kb` 之後才開始改程式。
+你只能 push 到 `b-kb`：`git push origin b-kb`。不要 push 到 main，不要 force push，不要合併其他人的 branch。
+需要拿到別人的最新進度時（例如要接真實 API），用 `git fetch origin && git merge origin/main`；main 由人負責合併。
+
+啟動：`cd kb && pip install -r requirements.txt && uvicorn app:app --port 8000`
+
+---
+
 你是 Claude B，負責「揪厝邊・家電報平安」DEMO 的知識庫後端。請先完整讀 `CONTRACT.md`（特別是第 6 節 API），再讀 `kb/app.py`（目前是 mock 模式，端點與格式都已經定好）。
 
 ## 你的範圍

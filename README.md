@@ -11,31 +11,23 @@ cd juchobian-demo
 git push -u origin main a-customer b-kb c-staff
 ```
 
-接著為三個 Claude 各建一個 worktree，彼此不會互相干擾：
+接著把三份指令分給負責的隊友，各自在自己的電腦上開 Claude，第一句話貼上指令檔的完整內容（或先 clone 後說「請讀 prompts/X.md 並開始」）：
+
+| 隊友 | 指令檔 | branch | 額外要給的東西 |
+|---|---|---|---|
+| 負責子女端 | `prompts/A_customer.md` | `a-customer` | 無 |
+| 負責知識庫 | `prompts/B_kb.md` | `b-kb` | iAI 的 `OPENAI_BASE_URL`、`OPENAI_API_KEY`（請它寫進 `kb/.env`，不要 commit） |
+| 負責店員端 | `prompts/C_staff.md` | `c-staff` | 無 |
+
+每份指令開頭已經寫好 repo 位址、要 clone 到哪裡、切到哪個 branch，Claude 會自己完成。三個人改的目錄完全不重疊，各自 push 到自己的 branch。合併時在 GitHub 開 PR 到 `main`，或由一個人在本機執行：
 
 ```bash
-git worktree add ../demo-a a-customer
-git worktree add ../demo-b b-kb
-git worktree add ../demo-c c-staff
+git checkout main && git pull && git merge origin/a-customer origin/b-kb origin/c-staff && git push
 ```
 
-在三個資料夾各開一個 Claude，第一句話貼上：
+合併完通知大家，各自在自己的 branch 執行 `git fetch origin && git merge origin/main` 拿到最新版本。
 
-- `../demo-a`：「請讀 prompts/A_customer.md 並開始。」
-- `../demo-b`：「請讀 prompts/B_kb.md 並開始。」，再提供 iAI 的 `OPENAI_BASE_URL`、`OPENAI_API_KEY`（請它寫進 `kb/.env`，不要 commit）
-- `../demo-c`：「請讀 prompts/C_staff.md 並開始。」
-
-三個 Claude 改的目錄完全不重疊，各自 push 到自己的 branch。合併時在 GitHub 開 PR 到 `main`，或在本機執行：
-
-```bash
-git checkout main && git merge a-customer b-kb c-staff && git push
-```
-
-其他組員加入時：
-
-```bash
-git clone https://github.com/YENpsychopomp/innconnect_demo.git
-```
+如果三個 Claude 都在同一台電腦上，可以改用 worktree：`git worktree add ../demo-a a-customer`（b、c 同理）。
 
 ## 本機執行
 

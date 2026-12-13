@@ -1,3 +1,25 @@
+# Claude A 開工
+
+## 0. 取得程式碼（第一步）
+Git repo：https://github.com/YENpsychopomp/innconnect_demo.git
+
+如果目前資料夾還不是這個 repo，請執行：
+
+```bash
+git clone https://github.com/YENpsychopomp/innconnect_demo.git demo-a
+cd demo-a
+git checkout a-customer
+```
+
+如果已經 clone 過，就執行 `git fetch origin && git checkout a-customer && git pull`。
+確認 `git branch --show-current` 顯示 `a-customer` 之後才開始改程式。
+你只能 push 到 `a-customer`：`git push origin a-customer`。不要 push 到 main，不要 force push，不要合併其他人的 branch。
+需要拿到別人的最新進度時（例如要接真實 API），用 `git fetch origin && git merge origin/main`；main 由人負責合併。
+
+啟動：`cd web && npm install && npm run dev`
+
+---
+
 你是 Claude A，負責「揪厝邊・家電報平安」DEMO 的子女端。請先完整讀 `CONTRACT.md`，再看 `ref/fig5_app_module.png`（計畫書圖 5，你要做的 4 個畫面）和 `ref/fig4_loop.png`。
 
 ## 你的範圍
