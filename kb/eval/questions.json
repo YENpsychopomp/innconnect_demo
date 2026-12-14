@@ -17,7 +17,10 @@
         "product_id": "wh-b-15g"
       },
       "answerable": true,
-      "expect_doc": "manual-sakura-eh-std"
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "溫度檢知器"
+      ]
     },
     {
       "q": "熱水器多久要保養一次？",
@@ -313,7 +316,11 @@
       },
       "answerable": true,
       "expect_doc": "manual-sakura-eh-std",
-      "note": "說明書有寫，但在 OCR 後順序亂掉的表格裡"
+      "note": "說明書有寫，但在 OCR 後順序亂掉的表格裡",
+      "must_contain": [
+        "燒壞",
+        "碰傷"
+      ]
     },
     {
       "q": "洗澡水不夠熱怎麼辦？",
@@ -323,7 +330,11 @@
       },
       "answerable": true,
       "expect_doc": "manual-sakura-eh-std",
-      "note": "說明書有寫，但在 OCR 後順序亂掉的表格裡"
+      "must_contain": [
+        "無熔絲開關",
+        "漏電斷路器",
+        "溫度控制器"
+      ]
     },
     {
       "q": "熱水出不來怎麼辦？",
@@ -333,7 +344,10 @@
       },
       "answerable": true,
       "expect_doc": "manual-sakura-eh-std",
-      "note": "說明書有寫，但在 OCR 後順序亂掉的表格裡"
+      "must_contain": [
+        "空氣",
+        "逆水"
+      ]
     },
     {
       "q": "一個月電費大概多少？",
@@ -358,6 +372,57 @@
         "product_id": "wh-b-15g"
       },
       "answerable": false
+    },
+    {
+      "q": "E5 是什麼意思？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "80"
+      ]
+    },
+    {
+      "q": "E6 是什麼意思？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "空燒"
+      ]
+    },
+    {
+      "q": "多久要保養一次？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "每年",
+        "每一年"
+      ]
+    },
+    {
+      "q": "熱水器漏水怎麼辦？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "墊圈",
+        "止洩帶",
+        "管路"
+      ]
     }
   ]
 }

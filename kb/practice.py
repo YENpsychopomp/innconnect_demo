@@ -34,6 +34,11 @@ def question(scenario_id: str, index: int) -> dict:
     idx = get_index()
     topics = SCENARIO_TOPICS.get(scenario_id, SCENARIO_TOPICS["heater-tainan"])
     q = None
+    asked = []  # 前面幾題已經出過的題目，避免重複
+    for j in range(1, index):
+        pf = config.CACHE_DIR / f"practice_{scenario_id}_{j}.json"
+        if pf.exists():
+            asked.append(json.loads(pf.read_text(encoding="utf-8"))["question"])
     if config.HAS_LLM and idx.ready:
         hits = idx.search(topics[(index - 1) % len(topics)], "staff", {"category": "water_heater"}, top_k=3)
         if hits:
@@ -43,7 +48,8 @@ def question(scenario_id: str, index: int) -> dict:
                     f"你扮演「{persona}」，64 歲獨居的媽媽家要換熱水器，到全國電子門市問店員。"
                     "根據下面這段資料，問店員一個口語、生活化的問題（25 字內）。要是長輩或子女真的會在意的事："
                     "安全、會不會燙、電費、好不好操作、要不要改電線、保固和保養；不要問安裝工法、管線或零件規格。"
-                    "一次只問一件事，答案要能在這段資料裡找到。只回問題本身。\n\n"
+                    "一次只問一件事，答案要能在這段資料裡找到。只回問題本身。"
+                    + (f"不要跟這些已經問過的問題重複：{'；'.join(asked)}。" if asked else "") + "\n\n"
                     + "\n".join(h.chunk["text"] for h in hits[:2]))}], temperature=0.7, max_tokens=80).strip()
                 q = text.strip("「」\"' \n")
             except Exception as e:

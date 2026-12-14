@@ -107,8 +107,10 @@ def generate(query: str, mode: str, hits: list[Hit], note: str = "") -> tuple[st
     text = llm.chat([
         {"role": "system", "content": SYSTEM[mode]},
         {"role": "user", "content": f"{note}資料段落：\n{passages}\n\n問題：{query}"},
-    ], temperature=0.1, max_tokens=500).strip()
-    if not text or NO_ANSWER in text:
+    ], temperature=0, max_tokens=500).strip()
+    # 模型有時答完還在最後補一行 NO_ANSWER：有附出處的內容就保留，只有整段都沒內容才算查不到
+    text = re.sub(rf"\s*{NO_ANSWER}\s*", "\n", text).strip()
+    if not text or not re.search(r"\[\d+\]", text):
         return None
     text = self_check(text, note + passages)
     used = sorted({int(n) - 1 for n in re.findall(r"\[(\d+)\]", text) if 0 < int(n) <= len(hits)})

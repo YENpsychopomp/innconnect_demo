@@ -138,6 +138,8 @@ def read_md(path: Path) -> list[tuple[str | None, str]]:
 def build_chunks(docs_dir: Path) -> tuple[list[dict], list[dict]]:
     reg_file = docs_dir / "index.json"
     registry = json.loads(reg_file.read_text(encoding="utf-8")) if reg_file.exists() else {}
+    tables_file = docs_dir / "ocr_tables.json"
+    tables = json.loads(tables_file.read_text(encoding="utf-8")) if tables_file.exists() else {}
     chunks, docs = [], []
     for path in sorted(docs_dir.iterdir()):
         if path.suffix.lower() not in {".pdf", ".md", ".txt"} or path.name.lower() == "readme.md":
@@ -163,6 +165,8 @@ def build_chunks(docs_dir: Path) -> tuple[list[dict], list[dict]]:
             for head, body in read_md(path):
                 for t in chunk_text(body):
                     chunks.append({**base, "page": None, "section": head, "text": f"{head}：{t}" if head else t})
+        for t in tables.get(doc_id, []):  # 人工對照原圖轉寫的表格（OCR 順序會亂的部分）
+            chunks.append({**base, "page": t["page"], "section": t["label"], "text": f"【{t['label']}，表格轉寫已對照原圖】{t['text']}"})
         docs.append({**base, "file": path.name, "chunks": len(chunks) - n0})
         print(f"{path.name}: {len(chunks) - n0} 段")
     for i, c in enumerate(chunks):
