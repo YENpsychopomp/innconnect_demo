@@ -14,3 +14,4 @@ kb/docs/*.pdf
 kb/docs/.ocr/
 web/dist-*/
 kb-data.tgz
+*.tgz
