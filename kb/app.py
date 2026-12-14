@@ -67,8 +67,13 @@ def kb_query(req: QueryReq):
     t0 = time.time()
     if MOCK:
         q = MOCK_DATA["query"]
+        has = lambda ks: any(k in req.query for k in ks)  # noqa: E731
+        if req.mode == "customer" and not has(q["not_found_keywords"]):
+            more = next((m for m in q.get("customer_more", []) if has(m["keywords"])), None)
+            if more:
+                return {k: v for k, v in more.items() if k != "keywords"}
         topic = q["customer_keywords"] if req.mode == "customer" else q["staff_keywords"]
-        miss = any(k in req.query for k in q["not_found_keywords"]) or not any(k in req.query for k in topic)
+        miss = has(q["not_found_keywords"]) or not has(topic)
         key = ("not_found_" if miss else "default_") + ("staff" if req.mode == "staff" else "customer")
         return {**q[key], "latency_ms": int((time.time() - t0) * 1000)}
     import rag

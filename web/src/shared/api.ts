@@ -24,8 +24,10 @@ export function kbQuery(query: string, mode: 'staff' | 'customer', filters: Reco
     // 離線 mock：只有問到 mock 答案涵蓋的主題才回答，其他一律「請問專員／請門市回覆」，不答非所問
     const q = mock.query;
     const has = (ks: string[]) => ks.some(k => query.includes(k));
+    if (has(q.not_found_keywords)) return (mode === 'staff' ? q.not_found_staff : q.not_found_customer) as KbAnswer;
+    if (mode === 'customer') { const m = q.customer_more.find(x => has(x.keywords)); if (m) return m as KbAnswer; }
     const topic = mode === 'staff' ? q.staff_keywords : q.customer_keywords;
-    if (has(q.not_found_keywords) || !has(topic)) return (mode === 'staff' ? q.not_found_staff : q.not_found_customer) as KbAnswer;
+    if (!has(topic)) return (mode === 'staff' ? q.not_found_staff : q.not_found_customer) as KbAnswer;
     return (mode === 'staff' ? q.default_staff : q.default_customer) as KbAnswer;
   });
 }

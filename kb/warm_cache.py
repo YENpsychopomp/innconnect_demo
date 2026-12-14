@@ -15,7 +15,7 @@ STAFF = [  # /staff 店員問 AI 的範例題（web/src/pages/staff/scenario.ts 
     "颱風天停電後熱水器要怎麼處理？",
 ]
 CUSTOMER = {  # /qr/:productId 的常見操作（web/src/pages/qr/ProductHelp.tsx 的 COMMON）
-    "wh-b-15g": ["怎麼調溫度？", "怎麼開機、關機？", "出現錯誤燈怎麼辦？", "多久要保養一次？"],
+    "wh-b-15g": ["怎麼調溫度？", "螢幕出現 E1、E5、E6 是什麼意思？", "多久要保養一次？", "停電後溫度會跑掉嗎？"],
 }
 RECOMMEND_CTX = {  # /staff 候選機型（PrepPage.tsx 送出的 context）
     "household_id": "h-tainan-001", "users": 1, "age": 64, "budget_max": 20000,

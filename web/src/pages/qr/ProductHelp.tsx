@@ -12,7 +12,7 @@ import './qr.css';
 interface Product { product_id: string; category: string; name: string }
 
 const CATEGORY_LABEL: Record<string, string> = { water_heater: '熱水器', air_conditioner: '冷氣', fridge: '冰箱' };
-const COMMON = ['怎麼調溫度？', '怎麼開機、關機？', '出現錯誤燈怎麼辦？', '多久要保養一次？'];
+const COMMON = ['怎麼調溫度？', '螢幕出現 E1、E5、E6 是什麼意思？', '多久要保養一次？', '停電後溫度會跑掉嗎？'];
 
 /** 商品資料先用前端內建的，後端有更新版（真實型號）時換成後端的 */
 function useProduct(id: string | undefined): Product | undefined {

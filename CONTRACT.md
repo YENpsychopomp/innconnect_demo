@@ -150,3 +150,4 @@ DEMO 的冰箱頁用公開資料集的真實量測，不用手捏的曲線。兩
 |---|---|---|
 | 12/13 | `mock_kb.json` 新增 `staff_keywords`、`customer_keywords`；`shared/api.ts` 與 `kb/app.py` 的 mock 改為「主題相符才回 mock 答案，否則 not_found」 | 只影響離線／mock 行為；API 格式不變 |
 | 12/15 | 商品表改為真實型號（價格取自全國電子網站 12/15）；`mock_kb.json` 的答案、候選機型、參考答案改為依原廠說明書原文並附頁碼 | product_id 不變；API 格式不變 |
+| 12/15 | `mock_kb.json` 新增 `customer_more`（停電、故障代碼、保養三題，依櫻花 EH 說明書 p.2），`shared/api.ts` 與 `kb/app.py` 的 customer mock 先比對它；QR 頁常見操作改為說明書有寫的四題 | 只影響離線／mock 行為；API 格式不變 |
