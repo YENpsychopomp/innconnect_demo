@@ -63,7 +63,7 @@ stage: "reminder" → "booked" → "grouped" → "visited"
 ## 5. 資料
 
 - `web/src/data/household.json`：秀琴阿姨家的 5 台家電（與計畫書圖 5 一致）
-- `web/src/data/products.json`：熱水器候選商品（品牌 A/B/C 示意，B 可以擴充到 6–9 台，但要改在 `kb/data/products.json`，前端由 API 取）
+- `web/src/data/products.json`：熱水器候選商品，12/15 起為全國電子網站在售的真實型號（海爾 HR-EI85ZE5、櫻花 EH2010M4、櫻花 SH-9133），與 `kb/data/products.json` 相同；product_id 沿用原本的 `wh-a-instant`／`wh-b-15g`／`wh-c-gas-fe` 不改
 - `web/src/data/mock_kb.json`：後端還沒好之前的假回應，C 可以先用。`/query` 的 mock 只在問題含 `staff_keywords`／`customer_keywords` 時回 `default_*`，其他（或含 `not_found_keywords`）一律回 `not_found_*`，離線時不答非所問。前端 `shared/api.ts` 與後端 `KB_MOCK=1` 規則相同。
 
 ## 6. API（B 實作，A／C 呼叫；前端一律透過 `shared/api.ts`，它會在後端掛掉時自動用 mock）
@@ -149,3 +149,4 @@ DEMO 的冰箱頁用公開資料集的真實量測，不用手捏的曲線。兩
 | 日期 | 變更 | 影響 |
 |---|---|---|
 | 12/13 | `mock_kb.json` 新增 `staff_keywords`、`customer_keywords`；`shared/api.ts` 與 `kb/app.py` 的 mock 改為「主題相符才回 mock 答案，否則 not_found」 | 只影響離線／mock 行為；API 格式不變 |
+| 12/15 | 商品表改為真實型號（價格取自全國電子網站 12/15）；`mock_kb.json` 的答案、候選機型、參考答案改為依原廠說明書原文並附頁碼 | product_id 不變；API 格式不變 |
