@@ -10,12 +10,12 @@ import rag
 import recommend
 
 STAFF = [  # /staff 店員問 AI 的範例題（web/src/pages/staff/scenario.ts 的 ASK_EXAMPLES）
-    "儲熱式跟即熱式哪個比較省電？",
+    "即熱式跟儲熱式的電源需求差在哪？",
     "即熱式電熱水器需要什麼電源？",
     "颱風天停電後熱水器要怎麼處理？",
 ]
 CUSTOMER = {  # /qr/:productId 的常見操作（web/src/pages/qr/ProductHelp.tsx 的 COMMON）
-    "wh-b-15g": ["怎麼調溫度？", "螢幕出現 E1、E5、E6 是什麼意思？", "多久要保養一次？", "停電後溫度會跑掉嗎？"],
+    "wh-b-15g": ["怎麼調溫度？", "螢幕出現 E1、E5、E6 是什麼意思？", "多久要保養一次？", "停電後設定的溫度會不會跑掉？", "可以把溫度調到 70 度嗎？"],
 }
 RECOMMEND_CTX = {  # /staff 候選機型（PrepPage.tsx 送出的 context）
     "household_id": "h-tainan-001", "users": 1, "age": 64, "budget_max": 20000,

@@ -16,7 +16,7 @@ from retrieve import get_index, tokens
 PERSONAS = ["顧客的媽媽", "顧客的媽媽", "顧客（子女）"]
 TOTAL = 3
 SCENARIO_TOPICS = {  # 每題從哪個主題挑段落（檢索用），對應熱水器更換情境
-    "heater-tainan": ["省電 耗電 儲熱式 即熱式", "安裝 電源 220V 迴路 配線", "保養 清洗 使用年限 更換"],
+    "heater-tainan": ["即熱式 電源 220V 40A 獨立專用 無熔絲開關", "設定溫度 燙傷 安全裝置 自動關閉", "保養 保固 維修 每年"],
 }
 
 
@@ -41,7 +41,9 @@ def question(scenario_id: str, index: int) -> dict:
             try:
                 text = llm.chat([{"role": "user", "content": (
                     f"你扮演「{persona}」，64 歲獨居的媽媽家要換熱水器，到全國電子門市問店員。"
-                    "根據下面這段資料，問店員一個口語、生活化的問題（25 字內），答案要能在這段資料裡找到。只回問題本身。\n\n"
+                    "根據下面這段資料，問店員一個口語、生活化的問題（25 字內）。要是長輩或子女真的會在意的事："
+                    "安全、會不會燙、電費、好不好操作、要不要改電線、保固和保養；不要問安裝工法、管線或零件規格。"
+                    "一次只問一件事，答案要能在這段資料裡找到。只回問題本身。\n\n"
                     + "\n".join(h.chunk["text"] for h in hits[:2]))}], temperature=0.7, max_tokens=80).strip()
                 q = text.strip("「」\"' \n")
             except Exception as e:

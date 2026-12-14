@@ -37,13 +37,27 @@ def snippet_of(text: str, query: str, n: int = 80) -> str:
         else:
             step = max(n // 3, 10)
             cands.extend(s[i:i + n] for i in range(0, len(s) - n // 2, step))
-    best = max(cands, key=lambda s: (len(q & set(tokens(s))), -abs(len(s) - n)))
+    idf = get_index().idf  # 少見的詞（例如 40a、18a、e5）權重高，常見的「熱水」「水器」權重低
+    best = max(cands, key=lambda s: (sum(idf.get(t, 0.0) for t in q & set(tokens(s))), -abs(len(s) - n)))
     return best if len(best) <= n else best[:n] + "…"
+
+
+def tidy(text: str) -> str:
+    """只整理 OCR 留下的格式（不改內容）：溫度符號、範圍、中文之間的半形標點與多餘空白。"""
+    text = re.sub(r"\s*[。°º]\s*[Cc](?![A-Za-z])", "°C", text)
+    text = re.sub(r"\s*℃", "°C", text)
+    text = re.sub(r"(\d)\s*[~～]\s*(\d)", r"\1–\2", text)
+    text = re.sub(r"(?<=[^\x00-\x7f])\s*,\s*", "，", text)
+    text = re.sub(r"\s*,\s*(?=[^\x00-\x7f])", "，", text)
+    text = re.sub(r"(?<=[^\x00-\x7f]) +(?=[^\x00-\x7f])", "", text)
+    text = re.sub(r"[ \t]+(?=[。，；：！？）])", "", text)
+    text = re.sub(r"[ \t]+\n", "\n", text)
+    return text.strip()
 
 
 def citation(hit: Hit, query: str) -> dict:
     c = hit.chunk
-    out = {"doc_id": c["doc_id"], "title": c["title"], "source": c["source"], "snippet": snippet_of(c["text"], query)}
+    out = {"doc_id": c["doc_id"], "title": c["title"], "source": c["source"], "snippet": tidy(snippet_of(c["text"], query))}
     if c.get("page"):
         out["page"] = c["page"]
     return out
@@ -53,11 +67,15 @@ SYSTEM = {
     "staff": (
         "你是全國電子門市店員的後台助理。只能根據下面編號的資料段落回答，不可以用自己的知識補充，也不可以猜。"
         "每一個重點句子後面都要標出處編號，例如 [1]、[2]。可以跨機型比較。用繁體中文，條列或短段落，不超過 200 字。"
+        "只說段落裡有寫的事；段落沒寫的，不要推論或下結論（不要寫「未提及」「不需要」「沒有限制」這類話）。"
+        "資料是掃描說明書轉成的文字，排版可能很亂：請改寫成通順的句子，數字與單位照資料寫。"
         f"如果段落裡沒有足以回答問題的內容，只回覆 {NO_ANSWER}，不要回其他字。"
     ),
     "customer": (
         "你在回答 64 歲長輩關於自家家電的問題。只能根據下面編號的資料段落回答，不可以用自己的知識補充，也不可以猜。"
         "用很白話的繁體中文，分步驟（1. 2. 3.），不超過 120 字，每一步後面標出處編號，例如 [1]。"
+        "只說段落裡有寫的事；段落沒寫的，不要推論或下結論。"
+        "資料是掃描說明書轉成的文字，排版和符號可能很亂：請改寫成通順的句子，數字與單位照資料寫（例如 45–70°C），不要照抄亂碼或單獨列出一串數字。"
         f"如果段落裡沒有足以回答問題的內容，只回覆 {NO_ANSWER}，不要回其他字。"
     ),
 }
@@ -75,10 +93,29 @@ def generate(query: str, mode: str, hits: list[Hit]) -> tuple[str, list[int]] | 
     ], temperature=0.1, max_tokens=500).strip()
     if not text or NO_ANSWER in text:
         return None
+    text = self_check(text, passages)
     used = sorted({int(n) - 1 for n in re.findall(r"\[(\d+)\]", text) if 0 < int(n) <= len(hits)})
     if not used:
         return None
     return text, used
+
+
+def self_check(answer: str, passages: str) -> str:
+    """自我查核：請模型對照段落，刪掉段落沒有直接寫的句子（推論、原因、「未提及」這類說法）。
+    查核失敗或刪光了就回原答案；刪光的情況下游會因為沒有 [n] 而變成 found=false。"""
+    import llm
+    try:
+        checked = llm.chat([
+            {"role": "system", "content": (
+                "你是審稿員。對照資料段落檢查答案：刪掉資料段落裡沒有直接寫的句子或子句，"
+                "包括推論、自己補的原因或用途，以及「未提及」「沒有規定」「不需要」這類說資料沒寫什麼的話。"
+                "有寫的內容一個字都不要改，保留 [n] 出處編號與條列格式，條列編號可重排。只回修改後的答案，不要解釋。")},
+            {"role": "user", "content": f"資料段落：\n{passages}\n\n答案：\n{answer}"},
+        ], temperature=0, max_tokens=500).strip()
+    except Exception as e:
+        print(f"[rag] 自我查核失敗，用原答案：{e}")
+        return answer
+    return checked if checked and re.search(r"\[\d+\]", checked) else answer
 
 
 def extractive(query: str, hits: list[Hit]) -> tuple[str, list[int]]:
@@ -146,5 +183,9 @@ def answer(query: str, mode: str = "staff", filters: dict | None = None, top_k: 
             print(f"[rag] LLM 失敗，改用摘錄：{e}")
     if not used:
         text, used = extractive(query, keep)
-    return {"found": True, "answer": text.strip(), "citations": [citation(keep[i], query) for i in used],
+    # 出處摘錄依「答案裡引用該段的句子」來挑，讓摘錄真的支持答案
+    def claim_of(i: int) -> str:
+        n = used.index(i) + 1
+        return " ".join(seg for seg in re.split(r"(?<=\])|\n", text) if f"[{n}]" in seg) or query
+    return {"found": True, "answer": tidy(text), "citations": [citation(keep[i], claim_of(i)) for i in used],
             "latency_ms": int((time.time() - t0) * 1000)}
