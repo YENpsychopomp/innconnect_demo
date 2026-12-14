@@ -2,5 +2,7 @@ fastapi>=0.115
 uvicorn[standard]>=0.32
 httpx>=0.27
 pydantic>=2.9
-pypdf>=5.0
+pymupdf>=1.24
+pillow>=10
+winocr>=0.0.12; sys_platform == "win32"   # 掃描版說明書 OCR（Windows 內建 OCR）；其他平台靠 docs/.ocr 快取
 numpy>=1.26

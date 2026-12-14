@@ -69,10 +69,52 @@ def chunk_text(text: str) -> list[str]:
     return chunks
 
 
-def read_pdf(path: Path) -> list[tuple[int, str]]:
-    from pypdf import PdfReader
-    reader = PdfReader(str(path))
-    return [(i + 1, clean(p.extract_text() or "")) for i, p in enumerate(reader.pages)]
+def ocr_clean(text: str) -> str:
+    """Windows OCR 會在每個中文字之間加空白；兩邊都是非 ASCII 字元時把空白拿掉。不改任何文字。"""
+    text = re.sub(r"(?<=[^\x00-\x7f]) +(?=[^\x00-\x7f])", "", text)
+    text = re.sub(r"(?<=[^\x00-\x7f]) +(?=[,.;:!?)])|(?<=[(]) +(?=[^\x00-\x7f])", "", text)
+    return text
+
+
+def ocr_page(page, grid: tuple[int, int], dpi: int = 220) -> str:
+    """掃描版說明書：把一頁切成 rows×cols 格（一張 PDF 頁常是兩頁或八頁拼版），逐格用 Windows 內建 OCR（zh-Hant-TW）。"""
+    import io
+
+    import winocr
+    from PIL import Image
+    img = Image.open(io.BytesIO(page.get_pixmap(dpi=dpi).tobytes("png")))
+    rows, cols = grid
+    w, h = img.size
+    out = []
+    for r in range(rows):
+        for c in range(cols):
+            tile = img.crop((c * w // cols, r * h // rows, (c + 1) * w // cols, (r + 1) * h // rows))
+            res = winocr.recognize_pil_sync(tile, "zh-Hant-TW")
+            out.append("\n".join(ocr_clean(l["text"]) for l in res["lines"]))
+    return "\n\n".join(out)
+
+
+def read_pdf(path: Path, grid: tuple[int, int] = (1, 1)) -> list[tuple[int, str]]:
+    """有文字層就直接讀；沒有（掃描圖）就 OCR。OCR 結果快取在 docs/.ocr/<doc_id>.json，部署主機不用再跑 OCR。"""
+    import pymupdf
+    cache_f = path.parent / ".ocr" / f"{path.stem}.json"
+    cache = json.loads(cache_f.read_text(encoding="utf-8")) if cache_f.exists() else {}
+    doc = pymupdf.open(str(path))
+    pages, dirty = [], False
+    for i, page in enumerate(doc):
+        text = page.get_text().strip()
+        if len(text) < 20:
+            key = f"{i + 1}@{grid[0]}x{grid[1]}"
+            if key not in cache:
+                print(f"  OCR {path.name} 第 {i + 1}/{doc.page_count} 頁")
+                cache[key] = ocr_page(page, grid)
+                dirty = True
+            text = cache[key]
+        pages.append((i + 1, clean(text)))
+    if dirty:
+        cache_f.parent.mkdir(exist_ok=True)
+        cache_f.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
+    return pages
 
 
 def read_md(path: Path) -> list[tuple[str | None, str]]:
@@ -113,7 +155,7 @@ def build_chunks(docs_dir: Path) -> tuple[list[dict], list[dict]]:
                 "category": meta.get("category")}
         n0 = len(chunks)
         if path.suffix.lower() == ".pdf":
-            for page, text in read_pdf(path):
+            for page, text in read_pdf(path, tuple(meta.get("ocr_grid", (1, 1)))):
                 for t in chunk_text(text):
                     if len(t) >= 30:
                         chunks.append({**base, "page": page, "text": t})

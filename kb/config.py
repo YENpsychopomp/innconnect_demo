@@ -34,6 +34,6 @@ PRODUCTS_FILE = ROOT / "data/products.json"
 
 # 檢索門檻：最高分低於門檻 → found=false，不呼叫 LLM。數值由 eval/run_eval.py 調整後寫進 README。
 THRESHOLD_EMBED = float(os.getenv("KB_THRESHOLD_EMBED", "0.45"))
-THRESHOLD_LEX = float(os.getenv("KB_THRESHOLD_LEX", "0.55"))
+THRESHOLD_LEX = float(os.getenv("KB_THRESHOLD_LEX", "0.25"))  # 12/15 以 4 份原廠說明書、15 題調整：有答案最低約 0.30，沒答案最高 0.19
 
 NOT_FOUND = {"staff": "不確定，請問專員。", "customer": "這題我們請門市回覆您。"}

@@ -2,48 +2,170 @@
   "query": {
     "default_staff": {
       "found": true,
-      "answer": "一個人使用、每天用水量不大時，即熱式不需要整桶保溫，待機耗電較低；但需要 220V 專用迴路。儲熱式不用改電源，但會持續保溫，長期用電較高。建議先確認浴室外牆是否有 220V 迴路。",
+      "answer": "說明書沒有直接比較兩種的耗電，可以確認的是：\n・即熱式（海爾 HR-EI85ZE5）不用儲水桶，但必須使用 220V、40A 的獨立專用電源 [1]。\n・儲熱式（櫻花 EH2010M4）是 220V、18A，桶內保溫 [2]。\n建議先確認浴室外牆既有迴路的無熔絲開關容量，再決定機型。",
       "citations": [
-        { "doc_id": "manual-a-instant", "title": "品牌A 即熱式電熱水器 使用說明書", "source": "manual", "page": 6, "snippet": "本機須使用 220V 專用迴路…" },
-        { "doc_id": "manual-b-15g", "title": "品牌B 15加侖儲熱式 使用說明書", "source": "manual", "page": 12, "snippet": "保溫狀態下每日耗電約…" }
+        {
+          "doc_id": "manual-haier-ze5",
+          "title": "海爾 HR-EI85ZE5 即熱式電熱水器 說明書",
+          "source": "manual",
+          "page": 11,
+          "snippet": "必須使用 40A 的獨立專用電源。"
+        },
+        {
+          "doc_id": "manual-sakura-eh-std",
+          "title": "櫻花 EH 標準調溫系列 儲熱式電熱水器 按裝使用說明書",
+          "source": "manual",
+          "page": 2,
+          "snippet": "EH2010M4 20G (75L) 4kW … 單相 220V / 60Hz 18A"
+        }
       ],
       "latency_ms": 0
     },
     "default_customer": {
       "found": true,
-      "answer": "調整溫度的步驟：\n1. 按一下面板上的「溫度」鍵。\n2. 用「＋」「－」調到想要的溫度，建議 50–55 度。\n3. 放著不動 5 秒就會自動儲存。",
+      "answer": "調整溫度的步驟：\n1. 看面板螢幕，會顯示桶內溫度和設定溫度 [1]。\n2. 按「上」「下」調整鍵，每按一次調 5 度，可設定 45–70 度 [1]。\n3. 持續按住可以快速調整 [1]。",
       "citations": [
-        { "doc_id": "manual-b-15g", "title": "品牌B 15加侖儲熱式 使用說明書", "source": "manual", "page": 8, "snippet": "溫度設定：按溫度鍵後以＋／－調整…" }
+        {
+          "doc_id": "manual-sakura-eh-std",
+          "title": "櫻花 EH 標準調溫系列 儲熱式電熱水器 按裝使用說明書",
+          "source": "manual",
+          "page": 2,
+          "snippet": "上 / 下調整鍵：可設定加熱溫度，進行遞增 / 遞減調整。（持續按壓可快速調整，設定溫度 45～70°C，調整幅度為 5°C）"
+        }
       ],
       "latency_ms": 0
     },
-    "not_found_staff": { "found": false, "answer": "不確定，請問專員。", "citations": [], "latency_ms": 0 },
-    "not_found_customer": { "found": false, "answer": "這題我們請門市回覆您。", "citations": [], "latency_ms": 0 },
-    "not_found_keywords": ["保險", "退貨", "股票", "颱風"],
-    "staff_keywords": ["省電", "耗電", "電費", "即熱", "儲熱", "220", "電源", "迴路", "改電"],
-    "customer_keywords": ["溫度", "調溫", "幾度", "太燙", "不夠熱"]
+    "not_found_staff": {
+      "found": false,
+      "answer": "不確定，請問專員。",
+      "citations": [],
+      "latency_ms": 0
+    },
+    "not_found_customer": {
+      "found": false,
+      "answer": "這題我們請門市回覆您。",
+      "citations": [],
+      "latency_ms": 0
+    },
+    "not_found_keywords": [
+      "保險",
+      "退貨",
+      "股票",
+      "颱風"
+    ],
+    "staff_keywords": [
+      "省電",
+      "耗電",
+      "電費",
+      "即熱",
+      "儲熱",
+      "220",
+      "電源",
+      "迴路",
+      "改電"
+    ],
+    "customer_keywords": [
+      "溫度",
+      "調溫",
+      "幾度",
+      "太燙",
+      "不夠熱"
+    ]
   },
   "recommend": {
     "candidates": [
-      { "product_id": "wh-a-instant", "name": "[品牌 A] 即熱式電熱水器", "reason": "獨居、浴室外牆空間小", "cautions": ["需確認 220V 專用迴路"], "price": 12900,
-        "citations": [{ "doc_id": "manual-a-instant", "title": "品牌A 說明書 安裝條件", "source": "manual", "page": 6, "snippet": "" }] },
-      { "product_id": "wh-b-15g", "name": "[品牌 B] 15 加侖儲熱式", "reason": "不用改電源，價格在預算內", "cautions": ["保溫耗電較高"], "price": 15800,
-        "citations": [{ "doc_id": "manual-b-15g", "title": "品牌B 說明書 規格表", "source": "manual", "page": 3, "snippet": "" }] },
-      { "product_id": "wh-c-gas-fe", "name": "[品牌 C] 強制排氣瓦斯熱水器", "reason": "若家中有瓦斯管線可考慮", "cautions": ["需確認排氣位置"], "price": 17500,
-        "citations": [{ "doc_id": "course-c-2026-10", "title": "廠商課程 2026/10", "source": "course", "snippet": "" }] }
+      {
+        "product_id": "wh-a-instant",
+        "name": "海爾 HR-EI85ZE5 即熱式電熱水器（8500W）",
+        "reason": "獨居、浴室外牆空間小：壁掛式、不需儲水桶",
+        "cautions": [
+          "必須使用 220V、40A 獨立專用電源，要先確認迴路"
+        ],
+        "price": 13140,
+        "citations": [
+          {
+            "doc_id": "manual-haier-ze5",
+            "title": "海爾 HR-EI85ZE5 即熱式電熱水器 說明書",
+            "source": "manual",
+            "page": 11,
+            "snippet": "必須使用 40A 的獨立專用電源。"
+          }
+        ]
+      },
+      {
+        "product_id": "wh-b-15g",
+        "name": "櫻花 EH2010M4 20 加侖標準調溫儲熱式電熱水器（4kW）",
+        "reason": "220V 18A，多半可沿用舊電熱水器的迴路；價格在預算內",
+        "cautions": [
+          "直立式桶身直徑 47 公分、高約 100 公分，要確認放置空間"
+        ],
+        "price": 16910,
+        "citations": [
+          {
+            "doc_id": "manual-sakura-eh-std",
+            "title": "櫻花 EH 標準調溫系列 儲熱式電熱水器 按裝使用說明書",
+            "source": "manual",
+            "page": 2,
+            "snippet": "EH2010M4 20G (75L) 4kW 470mm 1006mm … 單相 220V / 60Hz 18A"
+          }
+        ]
+      },
+      {
+        "product_id": "wh-c-gas-fe",
+        "name": "櫻花 SH-9133 數位恆溫強制排氣熱水器 13L（天然氣）",
+        "reason": "若家中有瓦斯管線可考慮",
+        "cautions": [
+          "需確認瓦斯種類與排氣位置",
+          "需 110V 插座"
+        ],
+        "price": 13490,
+        "citations": [
+          {
+            "doc_id": "manual-sakura-13l-fe",
+            "title": "櫻花 13L 智能恆溫熱水器（強制排氣）按裝使用說明書",
+            "source": "manual",
+            "page": 4,
+            "snippet": "（天然氣）瓦斯壓 1.5kPa … 額定電壓 110V 額定頻率 60Hz"
+          }
+        ]
+      }
     ]
   },
   "practice": {
     "questions": [
-      { "persona": "顧客的媽媽", "question": "儲熱式跟即熱式哪個比較省電？我一個人住。" },
-      { "persona": "顧客的媽媽", "question": "換新的要不要改電線？會不會很麻煩？" },
-      { "persona": "顧客（子女）", "question": "舊的熱水器不是在全國買的，你們也會幫忙拆嗎？" }
+      {
+        "persona": "顧客的媽媽",
+        "question": "儲熱式跟即熱式哪個比較省電？我一個人住。"
+      },
+      {
+        "persona": "顧客的媽媽",
+        "question": "換新的要不要改電線？會不會很麻煩？"
+      },
+      {
+        "persona": "顧客（子女）",
+        "question": "舊的熱水器不是在全國買的，你們也會幫忙拆嗎？"
+      }
     ],
     "grade": {
       "score": 2,
-      "feedback": "有說明耗電差異，但沒有提醒即熱式需要 220V 專用迴路，顧客可能裝了才發現要改電。",
-      "reference_answer": "一個人住、用水量不大，即熱式比較省電，因為不用整桶保溫；但它需要 220V 專用迴路，我們會先派技師確認您家浴室外牆的電路。如果不想改電源，儲熱式也可以，只是保溫會多一點電費。",
-      "citations": [{ "doc_id": "manual-a-instant", "title": "品牌A 說明書 安裝條件", "source": "manual", "page": 6, "snippet": "" }]
+      "feedback": "有說明兩種的差異，但沒有提醒即熱式必須使用 40A 獨立專用電源，裝了才發現要拉線會很麻煩。",
+      "reference_answer": "說明書沒有直接比較耗電。可以先跟媽媽說：即熱式不用儲水、即開即熱，但要 220V、40A 的獨立專用電源 [1]；儲熱式是 220V、18A，會把整桶水加熱保溫 [2]。我們會先請技師確認浴室外牆的電路，再決定哪一台。",
+      "citations": [
+        {
+          "doc_id": "manual-haier-ze5",
+          "title": "海爾 HR-EI85ZE5 即熱式電熱水器 說明書",
+          "source": "manual",
+          "page": 11,
+          "snippet": "必須使用 40A 的獨立專用電源。"
+        },
+        {
+          "doc_id": "manual-sakura-eh-std",
+          "title": "櫻花 EH 標準調溫系列 儲熱式電熱水器 按裝使用說明書",
+          "source": "manual",
+          "page": 2,
+          "snippet": "單相 220V / 60Hz 18A"
+        }
+      ]
     }
   }
 }

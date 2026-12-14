@@ -24,13 +24,20 @@ def not_found(mode: str, t0: float) -> dict:
 
 
 def snippet_of(text: str, query: str, n: int = 80) -> str:
-    """段落裡跟問題最相關的一句，當作出處摘錄。"""
+    """段落裡跟問題最相關的一小段，當作出處摘錄。
+    掃描版說明書 OCR 後標點很少，一句可能很長，所以長句再用滑動視窗切小段，挑關鍵詞最集中的那段。"""
     q = set(tokens(query))
-    sents = [s for s in re.split(r"(?<=[。！？；!?])|\n", text) if s.strip()]
+    sents = [s.strip() for s in re.split(r"(?<=[。！？；!?])|\n", text) if s.strip()]
     if not sents:
         return text[:n]
-    best = max(sents, key=lambda s: len(q & set(tokens(s))))
-    best = best.strip()
+    cands = []
+    for s in sents:
+        if len(s) <= n * 1.5:
+            cands.append(s)
+        else:
+            step = max(n // 3, 10)
+            cands.extend(s[i:i + n] for i in range(0, len(s) - n // 2, step))
+    best = max(cands, key=lambda s: (len(q & set(tokens(s))), -abs(len(s) - n)))
     return best if len(best) <= n else best[:n] + "…"
 
 

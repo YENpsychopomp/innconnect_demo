@@ -1,6 +1,7 @@
 {
-  "manual-a-instant": { "title": "品牌A 即熱式電熱水器 使用說明書", "source": "manual", "audience": "public", "product_id": "wh-a-instant", "category": "water_heater" },
-  "manual-b-15g": { "title": "品牌B 15加侖儲熱式 使用說明書", "source": "manual", "audience": "public", "product_id": "wh-b-15g", "category": "water_heater" },
-  "course-c-2026-10": { "title": "品牌C 廠商課程 2026/10", "source": "course", "audience": "staff", "product_id": "wh-c-gas-fe", "category": "water_heater" },
+  "manual-haier-ze5": { "title": "海爾 HR-EI85ZE5 即熱式電熱水器 說明書", "source": "manual", "audience": "public", "product_id": "wh-a-instant", "category": "water_heater", "ocr_grid": [1, 1] },
+  "manual-sakura-eh-std": { "title": "櫻花 EH 標準調溫系列 儲熱式電熱水器 按裝使用說明書", "source": "manual", "audience": "public", "product_id": "wh-b-15g", "category": "water_heater", "ocr_grid": [2, 4] },
+  "manual-sakura-13l-fe": { "title": "櫻花 13L 智能恆溫熱水器（強制排氣）按裝使用說明書", "source": "manual", "audience": "public", "product_id": "wh-c-gas-fe", "category": "water_heater", "ocr_grid": [1, 2] },
+  "manual-sampo-es-cf": { "title": "聲寶 ES-C08F/C11F/C14F/C15F 全自動洗衣機 使用說明書", "source": "manual", "audience": "public", "product_id": null, "category": "washer", "ocr_grid": [1, 1] },
   "store_qa": { "title": "民族店門市問答", "source": "store_qa", "audience": "staff", "product_id": null, "category": "water_heater" }
 }

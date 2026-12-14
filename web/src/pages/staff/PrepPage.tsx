@@ -82,7 +82,7 @@ function Candidates({ household, heater }: { household: Household; heater?: Appl
             : <p className="s-cite-inline">沒有找到出處，請店員自行確認。</p>}
         </article>
       ))}
-      <p className="s-note">型號與價格為示意。實際由知識庫（說明書、廠商課程、門市問答）比對安裝條件產生。</p>
+      <p className="s-note">型號與價格取自全國電子網站（2026/12/15）；理由與注意事項依原廠說明書，店員確認後才向顧客說明。</p>
     </section>
   );
 }
