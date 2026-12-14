@@ -116,7 +116,7 @@ DIST = Path(os.getenv("KB_DIST", ROOT.parent / "web/dist"))  # 可用 KB_DIST �
 if DIST.exists():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
-    @app.get("/{full_path:path}")
+    @app.api_route("/{full_path:path}", methods=["GET", "HEAD"])  # HEAD：連結預覽、監控工具會先送
     def spa(full_path: str):
         f = DIST / full_path
         return FileResponse(f if f.is_file() else DIST / "index.html")
