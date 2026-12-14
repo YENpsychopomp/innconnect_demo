@@ -28,3 +28,6 @@
 .q-store .btn { background: var(--amber); color: #fff; }
 .q-done { background: var(--teal-soft); color: var(--teal); border-radius: 12px; padding: 14px; margin-top: 10px; font-weight: 700; }
 .q-foot { font-size: 18px; color: var(--ink-2); margin-top: 24px; line-height: 1.55; }
+.q-manual { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 14px;
+  font-size: 18px; text-decoration: none; border-radius: 14px; }
+.q-src a, .q-foot a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }

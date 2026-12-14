@@ -1,20 +1,99 @@
 [
-  { "product_id": "wh-a-instant", "category": "water_heater", "name": "海爾 HR-EI85ZE5 即熱式電熱水器（8500W）",
-    "brand": "Haier 海爾", "model": "HR-EI85ZE5", "type": "instant_electric", "price": 13140, "public": true,
-    "pros": ["壁掛式、不需儲水桶，適合浴室外牆空間小", "即開即熱、恆溫出水，可設定 30–55°C"],
-    "requires": ["220V、40A 獨立專用電源"], "fit": { "users_max": 2 },
-    "doc_ids": ["manual-haier-ze5"],
-    "source_note": "價格：全國電子網站 2026/12/15；規格：海爾官網說明書" },
-  { "product_id": "wh-b-15g", "category": "water_heater", "name": "櫻花 EH2010M4 20 加侖標準調溫儲熱式電熱水器（4kW）",
-    "brand": "SAKURA 櫻花", "model": "EH2010M4", "type": "storage_electric", "price": 16910, "public": true,
-    "pros": ["4kW、220V 18A，多半可沿用舊電熱水器的 220V 迴路", "價格在預算內"], "cons": ["直立式桶身直徑 47 公分、高約 100 公分，要確認放置空間", "儲熱保溫，用不完的熱水也在耗電"],
-    "requires": [], "fit": { "users_max": 3 },
-    "doc_ids": ["manual-sakura-eh-std"],
-    "source_note": "價格：全國電子網站 2026/12/15；規格：櫻花官網說明書" },
-  { "product_id": "wh-c-gas-fe", "category": "water_heater", "name": "櫻花 SH-9133 數位恆溫強制排氣熱水器 13L（天然氣）",
-    "brand": "SAKURA 櫻花", "model": "SH-9133", "type": "gas_forced_exhaust", "price": 13490, "public": true,
-    "pros": ["家中已有瓦斯管線時運轉成本低", "連續燃燒 60 分鐘自動關閉等安全裝置"], "requires": ["瓦斯管線", "確認排氣位置", "110V 插座"],
-    "fit": { "users_max": 4 },
-    "doc_ids": ["manual-sakura-13l-fe"],
-    "source_note": "價格：全國電子網站 2026/12/15；說明書取自櫻花官網同系列 13L 數位恆溫機型（SH1335）頁面，SH-9133 為全國電子通路型號，對應關係待門市確認" }
+  {
+    "product_id": "wh-a-instant",
+    "category": "water_heater",
+    "name": "海爾 HR-EI85ZE5 即熱式電熱水器（8500W）",
+    "brand": "Haier 海爾",
+    "model": "HR-EI85ZE5",
+    "type": "instant_electric",
+    "price": 13140,
+    "public": true,
+    "pros": [
+      "壁掛式、不需儲水桶，適合浴室外牆空間小",
+      "即開即熱、恆溫出水，可設定 30–55°C"
+    ],
+    "requires": [
+      "220V、40A 獨立專用電源"
+    ],
+    "fit": {
+      "users_max": 2
+    },
+    "doc_ids": [
+      "manual-haier-ze5"
+    ],
+    "source_note": "價格：全國電子網站 2026/12/15；規格：海爾官網說明書",
+    "manual": {
+      "doc_id": "manual-haier-ze5",
+      "title": "海爾 HR-EI85ZE5 即熱式電熱水器 說明書",
+      "site": "海爾官網",
+      "url": "https://www.haierpro.com.tw/wp-content/uploads/HR-EI85ZE5-ZE5%E9%9B%BB%E5%8D%B3%E7%86%B1%E5%BC%8F%E7%86%B1%E6%B0%B4%E5%99%A8-%E8%AA%AA%E6%98%8E%E6%9B%B8-20241216_compressed.pdf",
+      "page": "https://www.haierpro.com.tw/use-ze1/"
+    }
+  },
+  {
+    "product_id": "wh-b-15g",
+    "category": "water_heater",
+    "name": "櫻花 EH2010M4 20 加侖標準調溫儲熱式電熱水器（4kW）",
+    "brand": "SAKURA 櫻花",
+    "model": "EH2010M4",
+    "type": "storage_electric",
+    "price": 16910,
+    "public": true,
+    "pros": [
+      "4kW、220V 18A，多半可沿用舊電熱水器的 220V 迴路",
+      "價格在預算內"
+    ],
+    "cons": [
+      "直立式桶身直徑 47 公分、高約 100 公分，要確認放置空間",
+      "儲熱保溫，用不完的熱水也在耗電"
+    ],
+    "requires": [],
+    "fit": {
+      "users_max": 3
+    },
+    "doc_ids": [
+      "manual-sakura-eh-std"
+    ],
+    "source_note": "價格：全國電子網站 2026/12/15；規格：櫻花官網說明書",
+    "manual": {
+      "doc_id": "manual-sakura-eh-std",
+      "title": "櫻花 EH 標準調溫系列 按裝使用說明書",
+      "site": "櫻花官網",
+      "url": "https://buy.sakura.com.tw/files/17222/EH%E6%A8%99%E6%BA%96%E8%AA%BF%E6%BA%AB%E7%B3%BB%E5%88%97_%E7%94%A2%E5%93%81%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf",
+      "page": "https://www.sakura.com.tw/Product/Content/8366"
+    }
+  },
+  {
+    "product_id": "wh-c-gas-fe",
+    "category": "water_heater",
+    "name": "櫻花 SH-9133 數位恆溫強制排氣熱水器 13L（天然氣）",
+    "brand": "SAKURA 櫻花",
+    "model": "SH-9133",
+    "type": "gas_forced_exhaust",
+    "price": 13490,
+    "public": true,
+    "pros": [
+      "家中已有瓦斯管線時運轉成本低",
+      "連續燃燒 60 分鐘自動關閉等安全裝置"
+    ],
+    "requires": [
+      "瓦斯管線",
+      "確認排氣位置",
+      "110V 插座"
+    ],
+    "fit": {
+      "users_max": 4
+    },
+    "doc_ids": [
+      "manual-sakura-13l-fe"
+    ],
+    "source_note": "價格：全國電子網站 2026/12/15；說明書取自櫻花官網同系列 13L 數位恆溫機型（SH1335）頁面，SH-9133 為全國電子通路型號，對應關係待門市確認",
+    "manual": {
+      "doc_id": "manual-sakura-13l-fe",
+      "title": "櫻花 13L 智能恆溫熱水器 按裝使用說明書",
+      "site": "櫻花官網",
+      "url": "https://buy.sakura.com.tw/files/9014/1331.pdf",
+      "page": "https://www.sakura.com.tw/Product/Content/7292"
+    }
+  }
 ]
