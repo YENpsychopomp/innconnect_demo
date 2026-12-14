@@ -1,20 +1,363 @@
 {
-  "_note": "門檻調整用。answerable=true 的題目答案都在 kb/docs 的原廠說明書裡（expect_doc 為該文件）；answerable=false 是知識庫不該有答案的題目。",
+  "_note": "門檻調整用。answerable=true 的題目答案都在 kb/docs 的原廠說明書裡（expect_doc 為該文件）；answerable=false 是知識庫不該有答案的題目。 must_contain：答案至少要包含其中一個字串（抓型號數值答錯）。",
   "questions": [
-    { "q": "熱水器怎麼調溫度？", "mode": "customer", "filters": { "product_id": "wh-b-15g" }, "answerable": true, "expect_doc": "manual-sakura-eh-std" },
-    { "q": "螢幕出現 E1 是什麼意思？", "mode": "customer", "filters": { "product_id": "wh-b-15g" }, "answerable": true, "expect_doc": "manual-sakura-eh-std" },
-    { "q": "熱水器多久要保養一次？", "mode": "customer", "filters": { "product_id": "wh-b-15g" }, "answerable": true, "expect_doc": "manual-sakura-eh-std" },
-    { "q": "停電後設定的溫度會不會跑掉？", "mode": "customer", "filters": { "product_id": "wh-b-15g" }, "answerable": true, "expect_doc": "manual-sakura-eh-std" },
-    { "q": "即熱式熱水器要怎麼開機？", "mode": "customer", "filters": { "product_id": "wh-a-instant" }, "answerable": true, "expect_doc": "manual-haier-ze5" },
-    { "q": "即熱式電熱水器需要什麼電源？", "mode": "staff", "filters": {}, "answerable": true, "expect_doc": "manual-haier-ze5" },
-    { "q": "EH2010M4 的電流和電壓規格是多少？", "mode": "staff", "filters": {}, "answerable": true, "expect_doc": "manual-sakura-eh-std" },
-    { "q": "強制排氣熱水器要接什麼電壓的插座？", "mode": "staff", "filters": {}, "answerable": true, "expect_doc": "manual-sakura-13l-fe" },
-    { "q": "瓦斯熱水器連續使用多久會自動關掉？", "mode": "staff", "filters": {}, "answerable": true, "expect_doc": "manual-sakura-13l-fe" },
-    { "q": "水壓太高要不要加裝減壓閥？", "mode": "staff", "filters": {}, "answerable": true, "expect_doc": null },
-    { "q": "買熱水器可以加保意外險嗎？", "mode": "staff", "filters": {}, "answerable": false },
-    { "q": "這台的股票代號是多少？", "mode": "staff", "filters": {}, "answerable": false },
-    { "q": "颱風天外牆的熱水器會不會被吹走？", "mode": "customer", "filters": { "product_id": "wh-b-15g" }, "answerable": false },
-    { "q": "可以用熱水器的熱水泡茶嗎？", "mode": "customer", "filters": { "product_id": "wh-b-15g" }, "answerable": false },
-    { "q": "冷氣分離式的室外機可以裝在頂樓嗎？", "mode": "staff", "filters": {}, "answerable": false }
+    {
+      "q": "熱水器怎麼調溫度？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std"
+    },
+    {
+      "q": "螢幕出現 E1 是什麼意思？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std"
+    },
+    {
+      "q": "熱水器多久要保養一次？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std"
+    },
+    {
+      "q": "停電後設定的溫度會不會跑掉？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std"
+    },
+    {
+      "q": "即熱式熱水器要怎麼開機？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-a-instant"
+      },
+      "answerable": true,
+      "expect_doc": "manual-haier-ze5"
+    },
+    {
+      "q": "即熱式電熱水器需要什麼電源？",
+      "mode": "staff",
+      "filters": {},
+      "answerable": true,
+      "expect_doc": "manual-haier-ze5"
+    },
+    {
+      "q": "EH2010M4 的電流和電壓規格是多少？",
+      "mode": "staff",
+      "filters": {},
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std"
+    },
+    {
+      "q": "強制排氣熱水器要接什麼電壓的插座？",
+      "mode": "staff",
+      "filters": {},
+      "answerable": true,
+      "expect_doc": "manual-sakura-13l-fe"
+    },
+    {
+      "q": "瓦斯熱水器連續使用多久會自動關掉？",
+      "mode": "staff",
+      "filters": {},
+      "answerable": true,
+      "expect_doc": "manual-sakura-13l-fe"
+    },
+    {
+      "q": "水壓太高要不要加裝減壓閥？",
+      "mode": "staff",
+      "filters": {},
+      "answerable": true,
+      "expect_doc": null
+    },
+    {
+      "q": "買熱水器可以加保意外險嗎？",
+      "mode": "staff",
+      "filters": {},
+      "answerable": false
+    },
+    {
+      "q": "這台的股票代號是多少？",
+      "mode": "staff",
+      "filters": {},
+      "answerable": false
+    },
+    {
+      "q": "颱風天外牆的熱水器會不會被吹走？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": false
+    },
+    {
+      "q": "可以用熱水器的熱水泡茶嗎？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": false
+    },
+    {
+      "q": "冷氣分離式的室外機可以裝在頂樓嗎？",
+      "mode": "staff",
+      "filters": {},
+      "answerable": false
+    },
+    {
+      "q": "溫度最高可以調到幾度？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "70"
+      ]
+    },
+    {
+      "q": "出廠的時候設定幾度？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "65"
+      ]
+    },
+    {
+      "q": "紅色的燈亮著是什麼意思？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "加熱"
+      ]
+    },
+    {
+      "q": "漏電斷路器要多久測試一次？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "每月",
+        "每個月"
+      ]
+    },
+    {
+      "q": "安全閥有滴水正常嗎？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "正常"
+      ]
+    },
+    {
+      "q": "安全閥一直冒蒸氣怎麼辦？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "電源"
+      ]
+    },
+    {
+      "q": "很久不用或停水的時候要怎麼做？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "無熔絲開關",
+        "電源"
+      ]
+    },
+    {
+      "q": "可以用地下水或山泉水嗎？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "自來水"
+      ]
+    },
+    {
+      "q": "熱水器可以放在外面嗎？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "屋內",
+        "戶外",
+        "屋外"
+      ]
+    },
+    {
+      "q": "外殼髒了要怎麼清？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "中性清潔劑",
+        "乾布"
+      ]
+    },
+    {
+      "q": "保固多久？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "一年",
+        "1 年"
+      ]
+    },
+    {
+      "q": "熱水器用幾年要換？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "五年",
+        "5 年"
+      ]
+    },
+    {
+      "q": "水太燙會自動斷電嗎？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "87",
+        "93"
+      ]
+    },
+    {
+      "q": "這台熱水器可以裝多少水？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "75",
+        "20G",
+        "20 加侖"
+      ]
+    },
+    {
+      "q": "水壓太高怎麼辦？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "must_contain": [
+        "減壓閥"
+      ]
+    },
+    {
+      "q": "漏電斷路器跳掉怎麼辦？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "note": "說明書有寫，但在 OCR 後順序亂掉的表格裡"
+    },
+    {
+      "q": "洗澡水不夠熱怎麼辦？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "note": "說明書有寫，但在 OCR 後順序亂掉的表格裡"
+    },
+    {
+      "q": "熱水出不來怎麼辦？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": true,
+      "expect_doc": "manual-sakura-eh-std",
+      "note": "說明書有寫，但在 OCR 後順序亂掉的表格裡"
+    },
+    {
+      "q": "一個月電費大概多少？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": false
+    },
+    {
+      "q": "熱水器有異味怎麼辦？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": false
+    },
+    {
+      "q": "颱風天要不要關掉熱水器？",
+      "mode": "customer",
+      "filters": {
+        "product_id": "wh-b-15g"
+      },
+      "answerable": false
+    }
   ]
 }

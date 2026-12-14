@@ -62,7 +62,8 @@ if args.generate:
         r = rag.answer(q["q"], q["mode"], q.get("filters", {}), use_cache=False)
         lat.append(time.time() - t0)
         cited = {c["doc_id"] for c in r["citations"]}
-        hit = (r["found"] and (not q.get("expect_doc") or q["expect_doc"] in cited)) if q["answerable"] else not r["found"]
+        hit = (r["found"] and (not q.get("expect_doc") or q["expect_doc"] in cited)
+               and (not q.get("must_contain") or any(k in r["answer"] for k in q["must_contain"]))) if q["answerable"] else not r["found"]
         ok += hit
         print(f"  {'✓' if hit else '✗'} {lat[-1]:.1f}s {q['q']} → {r['answer'][:60]!r}")
     print(f"命中 {ok}/{len(qs)}（{ok / len(qs):.0%}），平均回應 {sum(lat) / len(lat):.1f} 秒")

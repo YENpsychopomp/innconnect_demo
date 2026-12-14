@@ -81,7 +81,24 @@ SYSTEM = {
 }
 
 
-def generate(query: str, mode: str, hits: list[Hit]) -> tuple[str, list[int]] | None:
+def product_note(filters: dict) -> str:
+    """長輩掃的是哪一台：說明書常涵蓋整個系列，要告訴模型只用這個型號的數值。"""
+    pid = filters.get("product_id")
+    if not pid:
+        return ""
+    try:
+        items = json.loads(config.PRODUCTS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    p = next((x for x in items if x.get("product_id") == pid), None)
+    if not p:
+        return ""
+    model = p.get("model", "")
+    return (f"顧客的機型：{p['name']}（型號 {model}）。說明書涵蓋多個型號時，容量、功率、電流等數值只能用 {model} 這一列；"
+            f"段落裡找不到 {model} 的數值就不要回答那一項。\n\n")
+
+
+def generate(query: str, mode: str, hits: list[Hit], note: str = "") -> tuple[str, list[int]] | None:
     """回傳（答案, 用到的段落索引）；段落不足以回答時回 None。"""
     import llm
     passages = "\n\n".join(
@@ -89,11 +106,11 @@ def generate(query: str, mode: str, hits: list[Hit]) -> tuple[str, list[int]] | 
         for i, h in enumerate(hits))
     text = llm.chat([
         {"role": "system", "content": SYSTEM[mode]},
-        {"role": "user", "content": f"資料段落：\n{passages}\n\n問題：{query}"},
+        {"role": "user", "content": f"{note}資料段落：\n{passages}\n\n問題：{query}"},
     ], temperature=0.1, max_tokens=500).strip()
     if not text or NO_ANSWER in text:
         return None
-    text = self_check(text, passages)
+    text = self_check(text, note + passages)
     used = sorted({int(n) - 1 for n in re.findall(r"\[(\d+)\]", text) if 0 < int(n) <= len(hits)})
     if not used:
         return None
@@ -174,7 +191,7 @@ def answer(query: str, mode: str = "staff", filters: dict | None = None, top_k: 
     text, used = "", []
     if config.HAS_LLM:
         try:
-            gen = generate(query, mode, keep)
+            gen = generate(query, mode, keep, product_note(filters) if mode == "customer" else "")
             if gen is None:
                 return not_found(mode, t0)
             text, used = gen

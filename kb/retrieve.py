@@ -122,7 +122,8 @@ class Index:
         if self.emb is not None:
             import llm
             qv = llm.embed([query])[0]
-            scores = self.emb @ qv
+            # 語意＋字面：embedding 分數加上一點關鍵詞覆蓋率，補回「外殼」「戶外」這類字面就對得上、語意卻排不前面的段落
+            scores = self.emb @ qv + 0.25 * self.lexical_scores(query)
         else:
             scores = self.lexical_scores(query)
         mask = np.array([self.allowed(c, mode, filters) for c in self.chunks])
