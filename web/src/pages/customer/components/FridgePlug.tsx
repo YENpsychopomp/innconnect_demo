@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { url } from '../../../shared/api';
 
 // 格式見 CONTRACT.md 第 10 節（欄位名稱不可改）
 interface Day { date: string; kwh: number; duty: number; flag: boolean }
@@ -24,8 +25,8 @@ export default function FridgePlug({ inWarranty }: { inWarranty: boolean }) {
   const [hover, setHover] = useState<number | null>(null);
 
   useEffect(() => {
-    fetch('/data/fridge_enertalk.json').then(r => (r.ok ? r.json() : Promise.reject())).then(setD).catch(() => setErr(true));
-    fetch('/data/refit_validation.json').then(r => (r.ok ? r.json() : null)).then(setV).catch(() => {});
+    fetch(url('/data/fridge_enertalk.json')).then(r => (r.ok ? r.json() : Promise.reject())).then(setD).catch(() => setErr(true));
+    fetch(url('/data/refit_validation.json')).then(r => (r.ok ? r.json() : null)).then(setV).catch(() => {});
   }, []);
 
   if (err) return <section className="card"><b>智慧插座資料</b><p className="muted" style={{ margin: '4px 0 0' }}>資料讀取失敗。</p></section>;

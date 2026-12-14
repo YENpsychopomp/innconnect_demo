@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { url } from '../../shared/api';
 import { maintainUnits, useDemo, warrantyLabel } from '../../shared/demoStore';
 import { PRICE, bookingQuote, ntd } from '../../shared/pricing';
 import TopBar from './components/TopBar';
@@ -29,7 +30,7 @@ export default function Booking() {
   const left = Math.max(PRICE.groupSize - state.groupCount, 0);
 
   const share = async () => {
-    await copyText(`${location.origin}/app/booking`);
+    await copyText(`${location.origin}${url('/app/booking')}`);
     setCopied(true);
   };
 

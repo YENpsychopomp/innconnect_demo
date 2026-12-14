@@ -47,6 +47,14 @@ cd ../kb && KB_MOCK=0 uvicorn app:app --host 0.0.0.0 --port 8000
 
 後端會一併提供前端頁面。把網址做成 QR 碼，放進計畫書 4.6。
 
+掛在既有網域的子路徑（例如 `https://voice.54ucl.com/juchobian/`）：
+
+```bash
+cd web && VITE_BASE=/juchobian/ npx vite build --outDir dist-juchobian --emptyOutDir
+cd ../kb && KB_MOCK=0 KB_DIST=../web/dist-juchobian uvicorn app:app --host 127.0.0.1 --port 8000
+# nginx：location ^~ /juchobian/ { proxy_pass http://127.0.0.1:8000/; }（結尾的 / 會去掉前綴）
+```
+
 ## 時程（截止 12/16（三）12:00）
 
 | 時間 | 人 | Claude A | Claude B | Claude C |

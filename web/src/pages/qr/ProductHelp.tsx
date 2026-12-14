@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useParams } from 'react-router-dom';
 import productsSeed from '../../data/products.json';
-import { kbQuery } from '../../shared/api';
+import { kbQuery, url } from '../../shared/api';
 import { useDemo } from '../../shared/demoStore';
 import type { KbAnswer } from '../../shared/types';
 import { SEASON_YEAR } from '../customer/components/story';
@@ -19,7 +19,7 @@ function useProduct(id: string | undefined): Product | undefined {
   const [list, setList] = useState<Product[]>(productsSeed as Product[]);
   useEffect(() => {
     let alive = true;
-    fetch('/api/products').then(r => (r.ok ? r.json() : null)).then(d => { if (alive && Array.isArray(d) && d.length) setList(d); }).catch(() => {});
+    fetch(url('/api/products')).then(r => (r.ok ? r.json() : null)).then(d => { if (alive && Array.isArray(d) && d.length) setList(d); }).catch(() => {});
     return () => { alive = false; };
   }, []);
   return list.find(p => p.product_id === id);

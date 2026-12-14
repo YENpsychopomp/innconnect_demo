@@ -4,12 +4,15 @@ import type { Candidate, KbAnswer, PracticeGrade, PracticeQuestion } from './typ
 
 const FORCE_MOCK = import.meta.env.VITE_KB_MOCK === '1';
 
+/** 站內網址：部署在子路徑（例如 /juchobian/）時自動加前綴。建置時用 VITE_BASE 指定，預設 '/'。 */
+export const url = (p: string) => import.meta.env.BASE_URL + p.replace(/^\//, '');
+
 async function post<T>(path: string, body: unknown, fallback: () => T, timeoutMs = 15000): Promise<T> {
   if (FORCE_MOCK) return fallback();
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal });
+    const r = await fetch(url(path), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal });
     if (!r.ok) throw new Error(String(r.status));
     return (await r.json()) as T;
   } catch {

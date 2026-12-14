@@ -112,7 +112,7 @@ def not_impl(_: Request, exc: NotImplementedError):
 
 
 # ---- 前端靜態檔（部署用；SPA 路由一律回 index.html）----
-DIST = ROOT.parent / "web/dist"
+DIST = Path(os.getenv("KB_DIST", ROOT.parent / "web/dist"))  # 可用 KB_DIST 指定別的建置目錄
 if DIST.exists():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
