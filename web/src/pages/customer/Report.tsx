@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { maintainUnits, useDemo, warrantyLabel } from '../../shared/demoStore';
 import { PRICE, ntd } from '../../shared/pricing';
+import FridgeTrend from './components/FridgeTrend';
 import TopBar from './components/TopBar';
 import { ageOf, atLeast, fullDate, reportTag, shortDate } from './components/story';
 import './customer.css';
@@ -53,6 +54,8 @@ export default function Report() {
             </section>
           );
         })}
+
+        <FridgeTrend />
 
         <section className="c-credit">
           <b>換機金 {ntd(state.tradeInCredit)} 可折抵</b>

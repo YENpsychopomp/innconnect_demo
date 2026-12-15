@@ -10,7 +10,7 @@ const soloHouseholds = total - groupedHouseholds;
 // 線上（LINE／App）成交的保養訂單，金額一律由 pricing.ts 計算
 const revenue = groupedHouseholds * bookingQuote(D.unitsPerHousehold, true).total + soloHouseholds * bookingQuote(D.unitsPerHousehold, false).total;
 const tradeIns = D.tradeIns.reduce((s, t) => s + t.count, 0);
-const BREAK_EVEN = 0.065; // 計畫書表 9：基準情境打平所需預約率
+const BREAK_EVEN = 0.065; // 計畫書財務試算：基準情境打平所需預約率
 
 /** 每週預約戶數長條圖＋每週技師產能參考線（純 SVG） */
 function WeeklyChart() {
@@ -116,7 +116,7 @@ export default function StoreDashboard() {
         <section className="d-card">
           <h2>每週新增預約 vs 技師產能</h2>
           <WeeklyChart />
-          <p className="d-note">技師產能取計畫書表 9 基準情境：淡季 {D.capacity} 戶，平均每週約 {perWeekCap} 戶。超過時延長淡季檔期或增加外包技師。</p>
+          <p className="d-note">技師產能取自計畫書財務試算的基準情境：淡季 {D.capacity} 戶，平均每週約 {perWeekCap} 戶。超過時延長淡季檔期或增加外包技師。</p>
         </section>
         <section className="d-card">
           <h2>健檢後到店換機</h2>

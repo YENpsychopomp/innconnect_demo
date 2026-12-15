@@ -175,6 +175,22 @@ def cache_put(query: str, mode: str, filters: dict, response: dict) -> None:
                             ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+# 長輩常見的不同說法 → 說明書裡的用語（只補檢索詞與提示，不改答案內容）
+SYNONYMS = [
+    (["水太燙", "太燙", "很燙", "溫度設定", "設定溫度", "調溫", "溫度調", "幾度", "水溫", "調熱", "調冷"],
+     "調整溫度 設定加熱溫度 上下調整鍵"),
+    (["不夠熱", "水不熱", "不熱", "變冷"], "水不熱 異常處理"),
+    (["跳電", "跳掉", "斷路器"], "漏電斷路器 無熔絲開關 跳開"),
+    (["錯誤", "故障", "代碼", "亂碼", "閃"], "故障代碼 E1 E5 E6"),
+    (["清潔", "擦", "髒"], "外殼 清潔 中性清潔劑"),
+    (["漏水", "滴水"], "漏水 安全閥 洩壓"),
+]
+
+
+def expand(query: str) -> str:
+    return " ".join(extra for keys, extra in SYNONYMS if any(k in query for k in keys))
+
+
 def answer(query: str, mode: str = "staff", filters: dict | None = None, top_k: int = 5,
            use_cache: bool = True) -> dict:
     t0 = time.time()
@@ -184,7 +200,8 @@ def answer(query: str, mode: str = "staff", filters: dict | None = None, top_k: 
         return {**hit, "latency_ms": int((time.time() - t0) * 1000)}
 
     idx = get_index()
-    hits = idx.search(query, mode, filters, top_k=max(top_k, 3))
+    extra = expand(query) if mode == "customer" else ""
+    hits = idx.search(f"{query} {extra}".strip(), mode, filters, top_k=max(top_k, 3))
     if not hits or hits[0].score < idx.threshold:
         return not_found(mode, t0)
     # 只把夠相關的段落交給 LLM（最高分的 60% 以上，且不低於門檻的 80%）
@@ -193,7 +210,8 @@ def answer(query: str, mode: str = "staff", filters: dict | None = None, top_k: 
     text, used = "", []
     if config.HAS_LLM:
         try:
-            gen = generate(query, mode, keep, product_note(filters) if mode == "customer" else "")
+            hint = f"（顧客的說法比較口語，可能是在問：{extra}）" if extra else ""
+            gen = generate(query + hint, mode, keep, product_note(filters) if mode == "customer" else "")
             if gen is None:
                 return not_found(mode, t0)
             text, used = gen
@@ -202,6 +220,12 @@ def answer(query: str, mode: str = "staff", filters: dict | None = None, top_k: 
             print(f"[rag] LLM 失敗，改用摘錄：{e}")
     if not used:
         text, used = extractive(query, keep)
+    # 長輩模式：引用的段落寫明要由合格電工／技師處理，而答案提到檢修動作 → 補一行說明書原文的提醒（附出處）
+    if mode == "customer" and re.search(r"檢查|更換|線路|電熱器|斷路器|溫度控制器|拆", text):
+        pro = next((i for i in used if "合格執照" in keep[i].chunk["text"]), None)
+        if pro is not None and "技師" not in text:
+            text += f"\n說明書註明：以上須由領有合格執照的電工人員或原廠訓練合格的技師處理，請勿自行動手。[{used.index(pro) + 1}]"
+
     # 出處摘錄依「答案裡引用該段的句子」來挑，讓摘錄真的支持答案
     def claim_of(i: int) -> str:
         n = used.index(i) + 1

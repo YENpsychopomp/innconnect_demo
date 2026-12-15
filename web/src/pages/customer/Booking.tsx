@@ -30,7 +30,7 @@ export default function Booking() {
   const left = Math.max(PRICE.groupSize - state.groupCount, 0);
 
   const share = async () => {
-    await copyText(`${location.origin}${url('/app/booking')}`);
+    await copyText(`${location.origin}${url('/app/join')}?d=${encodeURIComponent(state.bookingDate ?? '')}&n=${state.groupCount}`);
     setCopied(true);
   };
 
@@ -68,9 +68,14 @@ export default function Booking() {
                 {grouped ? `已成團！每台折 ${ntd(PRICE.groupDiscountPerUnit)} 已自動套用。` : `這天同社區已有 ${state.groupCount} 戶，再 ${left} 戶就成團`}
               </p>
               {!grouped && (
-                <button className="btn btn-ghost" style={{ borderRadius: 999, padding: '10px 18px', fontSize: 15 }} onClick={share}>
-                  {copied ? '已複製揪團連結' : '分享揪團連結'}
-                </button>
+                <>
+                  <button className="btn btn-ghost" style={{ borderRadius: 999, padding: '10px 18px', fontSize: 15 }} onClick={share}>
+                    {copied ? '已複製揪團連結' : '分享揪團連結'}
+                  </button>
+                  <Link to={`/app/join?d=${encodeURIComponent(state.bookingDate ?? '')}&n=${state.groupCount}`} style={{ display: 'block', marginTop: 8, fontSize: 13, color: 'var(--teal)' }}>
+                    看鄰居收到的揪團頁
+                  </Link>
+                </>
               )}
             </>
           )}

@@ -31,3 +31,7 @@
 .q-manual { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 14px;
   font-size: 18px; text-decoration: none; border-radius: 14px; }
 .q-src a, .q-foot a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+.q-proto { margin: 2px 0 6px; font-size: 18px; color: var(--ink-2); }
+.q-suggest { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.q-chip { min-height: 52px; text-align: left; font-size: 18px; padding: 10px 14px; border-radius: 12px;
+  border: 1.5px solid var(--teal); background: var(--surface); color: var(--teal); font-weight: 600; }

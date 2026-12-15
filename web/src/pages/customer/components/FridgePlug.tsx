@@ -103,9 +103,8 @@ export default function FridgePlug({ inWarranty }: { inWarranty: boolean }) {
 
       <p className="muted" style={{ fontSize: 12, margin: '10px 0 0', lineHeight: 1.5 }}>
         只判斷「比平常吃力」，不判斷是哪個零件故障，也不預測壽命。
-        資料來源：{d.source.dataset}{d.source.house != null ? ` 第 ${d.source.house} 戶` : ''}（Shin et al., 2019）。
-        判讀規則驗證：REFIT（Murray et al., 2017）與異常標註子集（Rashid et al., ICASSP 2019）
-        {validated ? `，命中率 ${Math.round((v!.recall as number) * 100)}%、每月誤報 ${v!.false_alarms_per_month} 次。` : '，驗證進行中。'}
+        資料來源：ENERTALK 開放資料集（Shin et al., 2019）{d.source.house != null ? `第 ${d.source.house} 戶冰箱實測` : ''}，用來示範插座曲線。
+        {validated && `判讀規則驗證：REFIT（Murray et al., 2017）與異常標註子集（Rashid et al., ICASSP 2019），命中率 ${Math.round((v!.recall as number) * 100)}%、每月誤報 ${v!.false_alarms_per_month} 次。`}
       </p>
     </section>
   );

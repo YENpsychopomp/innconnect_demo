@@ -1,10 +1,11 @@
-// 凍結檔案：路由已預先宣告，各頁面只要實作對應元件。
+// 路由表（單人模式可改，改了要同步 CONTRACT.md 第 3 節）。
 import { Route, Routes } from 'react-router-dom';
 import PhoneFrame from './shared/PhoneFrame';
 import DemoBar from './shared/DemoBar';
 import Home from './pages/Home';
 import HomeScreen from './pages/customer/HomeScreen';
 import Booking from './pages/customer/Booking';
+import JoinGroup from './pages/customer/JoinGroup';
 import Report from './pages/customer/Report';
 import ApplianceDetail from './pages/customer/ApplianceDetail';
 import LineChat from './pages/line/LineChat';
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/app" element={phone(<HomeScreen />)} />
         <Route path="/app/booking" element={phone(<Booking />)} />
+        <Route path="/app/join" element={phone(<JoinGroup />)} />
         <Route path="/app/report" element={phone(<Report />)} />
         <Route path="/app/appliance/:id" element={phone(<ApplianceDetail />)} />
         <Route path="/line" element={phone(<LineChat />)} />
