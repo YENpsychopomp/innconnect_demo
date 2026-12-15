@@ -33,6 +33,7 @@
 | `/app` | `pages/customer/HomeScreen.tsx` | A | 手機 |
 | `/app/booking` | `pages/customer/Booking.tsx` | A | 手機 |
 | `/app/join` | `pages/customer/JoinGroup.tsx`（揪團連結：誰揪的、哪天、成團折扣、怎麼加入；`?d=日期&n=已預約戶數`） | A | 手機 |
+| `/app/upload` | `pages/customer/Upload.tsx`（嵌入 3D 平面圖上傳頁） | A | 手機 |
 | `/app/report` | `pages/customer/Report.tsx` | A | 手機 |
 | `/app/appliance/:id` | `pages/customer/ApplianceDetail.tsx` | A | 手機 |
 | `/line` | `pages/line/LineChat.tsx` | A | 手機 |
@@ -105,6 +106,9 @@ response：`{ "score": 1-3, "feedback": "…", "reference_answer": "…", "citat
 
 ### GET `/api/products?category=water_heater` → `Product[]`（欄位同 products.json）
 
+### GET `/api/floorplan/jobs` → `{ ok, base, jobs: [{ job_id, finished, mtime, rooms, warnings }] }`
+轉接住家 3D 平面圖服務（`kb/config.py` 的 `FLOORPLAN_URL`）的完成清單，新到舊排序；連不到時 `ok=false, jobs=[]`。
+
 ### GET `/api/health` → `{ "ok": true, "mode": "live" | "mock" }`
 
 ## 7. 視覺
@@ -156,3 +160,4 @@ DEMO 的冰箱頁用公開資料集的真實量測，不用手捏的曲線。兩
 | 12/15 | 新增路由 `/app/join`（App.tsx 改為可修改）；分享揪團連結改指向它 | 新頁面；既有路由不變 |
 | 12/15 | `household.json` 電鍋 `plug` 改為 false：只有冰箱加購智慧插座（與計畫書 4.4 一致），頁面加附註說明只有冰箱有用電圖表 | 首頁電鍋不再顯示「插座監測中」 |
 | 12/15 | 電鍋 `plug` 改回 true，加 `web/public/data/ricecooker_enertalk.json`（ENERTALK 第 02 戶電鍋，每日加總）；`PhoneFrame` 新增 `aside`（手機外框旁的說明，`?clean=1` 隱藏）；網址 `?clean=1` 同時隱藏控制列與 aside | 新資料檔；PhoneFrame 加選填屬性 |
+| 12/16 | 住家 3D 平面圖整合：`/app/upload` 嵌入上傳頁；店員事前準備頁加檔案清單＋嵌入檢視（`#/view/<job_id>`）；新增 `/api/floorplan/jobs` 轉接清單；`shared/floorplan.ts` | 新路由與新 API；既有格式不變 |

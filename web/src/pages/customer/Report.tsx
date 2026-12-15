@@ -67,7 +67,8 @@ export default function Report() {
         </section>
 
         <Link to="/staff" className="btn btn-primary c-cta">預約到店看{heater?.name ?? '熱水器'}</Link>
-        <p className="muted" style={{ fontSize: 12, margin: '0 2px' }}>預約後可先傳浴室外牆與舊機銘牌照片，店員到店前先幫您整理候選機型。</p>
+        <Link to="/app/upload" className="btn btn-ghost c-cta">先拍家中影片上傳（做成 3D 平面圖）</Link>
+        <p className="muted" style={{ fontSize: 12, margin: '0 2px' }}>預約後可先傳浴室外牆與舊機銘牌的影片或照片，店員到店前先看 3D 平面圖、幫您整理候選機型。</p>
       </main>
     </>
   );

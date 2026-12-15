@@ -20,7 +20,7 @@ export default function HomeScreen() {
         {reminderCard()}
 
         <div className="c-tiles" style={{ marginTop: 10 }}>
-          <Link to="/staff" className="c-tile"><b>到店諮詢</b><span>先傳照片</span></Link>
+          <Link to="/app/upload" className="c-tile"><b>到店諮詢</b><span>先傳影片</span></Link>
           <Link to="/app/report" className="c-tile">
             <b>健檢報告</b>
             <span>{state.stage === 'visited' ? fullDate(state.bookingDate) : `上次 ${household.last_checkup.replace(/-/g, '/')}`}</span>

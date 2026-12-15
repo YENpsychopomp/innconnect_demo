@@ -5,6 +5,7 @@ import { useDemo, warrantyLabel } from '../../shared/demoStore';
 import { ntd } from '../../shared/pricing';
 import type { Appliance, Candidate, KbAnswer } from '../../shared/types';
 import Citations from './components/Citations';
+import FloorplanPanel from './components/FloorplanPanel';
 
 type Household = ReturnType<typeof useDemo>['household'];
 import { ASK_EXAMPLES, VISIT } from './scenario';
@@ -28,9 +29,7 @@ export default function PrepPage() {
         <div className="s-col">
           <section className="s-card">
             <h2>顧客提供的資料</h2>
-            <div className="s-photos">
-              {VISIT.photos.map(p => <div key={p} className="s-photo" role="img" aria-label={`照片佔位：${p}`}>照片：{p}</div>)}
-            </div>
+            <a href="#floorplan" className="s-upload-link">顧客已上傳家中影片／照片 → 看下方 3D 平面圖</a>
             <ul className="s-list">
               <li>{household.user.age} 歲{household.user.living}長輩使用（{household.user.city}）</li>
               <li>預算 {VISIT.budget.label}</li>
@@ -52,6 +51,7 @@ export default function PrepPage() {
         <Candidates household={household} heater={heater} />
         <AskAI />
       </div>
+      <div style={{ marginTop: 16 }}><FloorplanPanel /></div>
     </main>
   );
 }

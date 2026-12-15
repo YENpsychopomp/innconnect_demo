@@ -62,6 +62,20 @@ def products(category: str | None = None):
     return [p for p in items if category is None or p["category"] == category]
 
 
+@app.get("/api/floorplan/jobs")
+def floorplan_jobs():
+    """轉接 3D 平面圖服務的完成清單（對方沒開 CORS，瀏覽器不能直接讀）。連不到就回空清單＋ok=false。"""
+    import httpx
+    try:
+        r = httpx.get(config.FLOORPLAN_URL + "api/jobs", timeout=6)
+        r.raise_for_status()
+        jobs = sorted(r.json(), key=lambda j: j.get("finished") or j.get("mtime") or 0, reverse=True)
+        keep = ("job_id", "finished", "mtime", "rooms", "warnings")
+        return {"ok": True, "base": config.FLOORPLAN_URL, "jobs": [{k: j.get(k) for k in keep} for j in jobs]}
+    except Exception as e:
+        return {"ok": False, "base": config.FLOORPLAN_URL, "jobs": [], "error": str(e)[:200]}
+
+
 @app.post("/api/kb/query")
 def kb_query(req: QueryReq):
     t0 = time.time()

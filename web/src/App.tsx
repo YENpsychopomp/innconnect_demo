@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import HomeScreen from './pages/customer/HomeScreen';
 import Booking from './pages/customer/Booking';
 import JoinGroup from './pages/customer/JoinGroup';
+import Upload from './pages/customer/Upload';
 import Report from './pages/customer/Report';
 import ApplianceDetail from './pages/customer/ApplianceDetail';
 import LineChat from './pages/line/LineChat';
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/app" element={phone(<HomeScreen />, PLUG_NOTE)} />
         <Route path="/app/booking" element={phone(<Booking />)} />
         <Route path="/app/join" element={phone(<JoinGroup />)} />
+        <Route path="/app/upload" element={phone(<Upload />)} />
         <Route path="/app/report" element={phone(<Report />, PLUG_NOTE)} />
         <Route path="/app/appliance/:id" element={phone(<ApplianceDetail />, PLUG_NOTE)} />
         <Route path="/line" element={phone(<LineChat />)} />

@@ -37,3 +37,6 @@ THRESHOLD_EMBED = float(os.getenv("KB_THRESHOLD_EMBED", "0.45"))
 THRESHOLD_LEX = float(os.getenv("KB_THRESHOLD_LEX", "0.25"))  # 12/15 以 4 份原廠說明書、15 題調整：有答案最低約 0.30，沒答案最高 0.19
 
 NOT_FOUND = {"staff": "不確定，請問專員。", "customer": "這題我們請門市回覆您。"}
+
+# 住家 3D 平面圖服務（顧客上傳照片／影片 → 3D 平面圖）；店員端選檔用 /api/floorplan/jobs 轉接它的清單
+FLOORPLAN_URL = os.getenv("FLOORPLAN_URL", "https://eric47.iai.nkust.edu.tw/f45b7453-4532-4acb-a9fd-75943ba1e014/").rstrip("/") + "/"
