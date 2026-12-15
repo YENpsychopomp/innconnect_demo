@@ -15,6 +15,7 @@ interface FridgeData {
 }
 interface Validation { placeholder?: boolean; recall: number | null; false_alarms_per_month: number | null; tested_on: unknown[] }
 
+const md = (d: string) => (/^\d{4}-\d{2}-\d{2}/.test(d) ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : d);
 const fmt = (m: FridgeData['metric'], v: number) => (m === 'duty' ? `${Math.round(v * 100)}%` : `${v.toFixed(2)} kWh`);
 
 /** 冰箱插座：每日運轉比例（定頻）或每日用電（變頻）＋基準 ±kσ 範圍；flag 的日子標警示色 */
@@ -58,6 +59,13 @@ export default function FridgePlug({ inWarranty }: { inWarranty: boolean }) {
       </p>
       {d.placeholder && <p className="c-placeholder">示意資料，待替換</p>}
 
+      {!last?.flag && (
+        <p className="c-ok" role="status">
+          {flagged === 0
+            ? `這 ${d.days.length} 天都在平常範圍內，沒有連續 ${d.rule.consecutive_days} 天偏高，不需要提醒。`
+            : `最近幾天在平常範圍內；先前有 ${flagged} 天連續偏高（紅點）。`}
+        </p>
+      )}
       {last?.flag && (
         <div className="c-alert" role="status">
           <b>⚠ 冰箱這幾天比平常吃力</b>
@@ -77,7 +85,7 @@ export default function FridgePlug({ inWarranty }: { inWarranty: boolean }) {
             aria-label={`${p.date}：${fmt(m, p[m])}${p.flag ? '，比平常吃力' : ''}`}>
             <rect x={x(i) - pw / d.days.length / 2} y={T} width={pw / d.days.length} height={ph} fill="transparent" />
             {(p.flag || hover === i || d.days.length <= 31) && <circle cx={x(i)} cy={y(p[m])} r={p.flag ? 4.5 : 3} className={p.flag ? 'pt flag' : 'pt'} />}
-            {(i % labelEvery === 0 || i === d.days.length - 1) && <text x={x(i)} y={H - 6} className="ax" textAnchor="middle">{p.date}</text>}
+            {(i % labelEvery === 0 || i === d.days.length - 1) && <text x={x(i)} y={H - 6} className="ax" textAnchor="middle">{md(p.date)}</text>}
           </g>
         ))}
         {hover !== null && (() => {
@@ -85,7 +93,7 @@ export default function FridgePlug({ inWarranty }: { inWarranty: boolean }) {
           return (
             <g pointerEvents="none" className="tip">
               <rect x={tx} y={T} width={124} height={40} rx={6} />
-              <text x={tx + 8} y={T + 16}>{p.date}　{fmt(m, p[m])}</text>
+              <text x={tx + 8} y={T + 16}>{md(p.date)}　{fmt(m, p[m])}</text>
               <text x={tx + 8} y={T + 32} className="sub">{p.flag ? '比平常吃力' : '在平常範圍'}</text>
             </g>
           );

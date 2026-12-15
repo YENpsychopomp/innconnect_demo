@@ -41,6 +41,16 @@ function useDemoValue() {
     reset: () => setState(INITIAL),
   }), []);
 
+  // 網址參數 ?stage=reminder|booked|grouped|visited：直接跳到該劇情階段（截圖、現場展示用）
+  useEffect(() => {
+    const st = new URLSearchParams(window.location.search).get('stage');
+    if (!st) return;
+    actions.reset();
+    if (st !== 'reminder') actions.book('2/28（六）');
+    if (st === 'grouped') actions.joinGroup();
+    if (st === 'visited') actions.completeVisit();
+  }, [actions]);
+
   return { state, actions, household, appliances };
 }
 

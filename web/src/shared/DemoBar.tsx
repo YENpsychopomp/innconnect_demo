@@ -12,6 +12,7 @@ export default function DemoBar() {
   const { state, actions } = useDemo();
   const loc = useLocation();
   const [hidden, setHidden] = useState(false);
+  if (new URLSearchParams(loc.search).has('clean')) return null; // ?clean=1：截圖時不顯示控制列
   if (hidden) return <button className="demobar" style={{ left: 'auto', width: 'auto' }} onClick={() => setHidden(false)}>展示控制</button>;
   return (
     <div className="demobar">

@@ -1,18 +1,250 @@
 {
-  "placeholder": true,
-  "note": "這是佔位資料，數值為人工示意，Claude C 會用 ENERTALK 實測資料覆蓋。placeholder=true 時前端必須顯示「示意資料，待替換」。",
-  "source": { "dataset": "ENERTALK", "house": null, "appliance": "refrigerator",
-              "citation": "Shin, C. et al. (2019). The ENERTALK dataset, 15 Hz electricity consumption data from 22 houses in Korea. Scientific Data, 6, 193." },
-  "fridge_type": "fixed_speed",
-  "metric": "duty",
-  "baseline": { "method": "前 28 天平均", "days": 28, "mean": 0.40, "std": 0.03 },
-  "rule": { "k_sigma": 2, "consecutive_days": 3 },
-  "days": [
-    { "date": "D01", "kwh": 1.10, "duty": 0.40, "flag": false },
-    { "date": "D02", "kwh": 1.12, "duty": 0.41, "flag": false },
-    { "date": "D03", "kwh": 1.08, "duty": 0.39, "flag": false },
-    { "date": "D04", "kwh": 1.30, "duty": 0.47, "flag": true },
-    { "date": "D05", "kwh": 1.33, "duty": 0.48, "flag": true },
-    { "date": "D06", "kwh": 1.35, "duty": 0.49, "flag": true }
-  ]
+ "placeholder": false,
+ "note": "ENERTALK 開放資料集實測（韓國家庭冰箱插座），由 analysis/prep_enertalk.py 計算；未修改數值、未插入異常。",
+ "source": {
+  "dataset": "ENERTALK",
+  "house": "02",
+  "appliance": "fridge",
+  "license": "CC0",
+  "period": "2016-10-01 – 2016-10-31",
+  "citation": "Shin, C. et al. (2019). The ENERTALK dataset, 15 Hz electricity consumption data from 22 houses in Korea. Scientific Data, 6, 193."
+ },
+ "fridge_type": "fixed_speed",
+ "metric": "duty",
+ "threshold_w": 50.0,
+ "baseline": {
+  "method": "前 14 天運轉比例的平均與標準差（此戶只有 30 天冰箱資料，基準期由 28 天縮為 14 天）",
+  "days": 14,
+  "mean": 0.6719,
+  "std": 0.0366
+ },
+ "rule": {
+  "k_sigma": 2,
+  "consecutive_days": 3
+ },
+ "days": [
+  {
+   "date": "2016-10-01",
+   "kwh": 2.028,
+   "duty": 0.7108,
+   "flag": false
+  },
+  {
+   "date": "2016-10-02",
+   "kwh": 2.039,
+   "duty": 0.6936,
+   "flag": false
+  },
+  {
+   "date": "2016-10-03",
+   "kwh": 2.191,
+   "duty": 0.725,
+   "flag": false
+  },
+  {
+   "date": "2016-10-04",
+   "kwh": 2.07,
+   "duty": 0.7054,
+   "flag": false
+  },
+  {
+   "date": "2016-10-05",
+   "kwh": 2.035,
+   "duty": 0.7041,
+   "flag": false
+  },
+  {
+   "date": "2016-10-06",
+   "kwh": 2.063,
+   "duty": 0.7062,
+   "flag": false
+  },
+  {
+   "date": "2016-10-07",
+   "kwh": 1.898,
+   "duty": 0.6632,
+   "flag": false
+  },
+  {
+   "date": "2016-10-08",
+   "kwh": 2.007,
+   "duty": 0.686,
+   "flag": false
+  },
+  {
+   "date": "2016-10-09",
+   "kwh": 1.806,
+   "duty": 0.6353,
+   "flag": false
+  },
+  {
+   "date": "2016-10-10",
+   "kwh": 1.957,
+   "duty": 0.6711,
+   "flag": false
+  },
+  {
+   "date": "2016-10-11",
+   "kwh": 1.819,
+   "duty": 0.6368,
+   "flag": false
+  },
+  {
+   "date": "2016-10-12",
+   "kwh": 1.756,
+   "duty": 0.6047,
+   "flag": false
+  },
+  {
+   "date": "2016-10-13",
+   "kwh": 1.839,
+   "duty": 0.6291,
+   "flag": false
+  },
+  {
+   "date": "2016-10-14",
+   "kwh": 1.823,
+   "duty": 0.6347,
+   "flag": false
+  },
+  {
+   "date": "2016-10-15",
+   "kwh": 2.065,
+   "duty": 0.7007,
+   "flag": false
+  },
+  {
+   "date": "2016-10-17",
+   "kwh": 1.821,
+   "duty": 0.6439,
+   "flag": false
+  },
+  {
+   "date": "2016-10-18",
+   "kwh": 1.957,
+   "duty": 0.6817,
+   "flag": false
+  },
+  {
+   "date": "2016-10-19",
+   "kwh": 1.873,
+   "duty": 0.6629,
+   "flag": false
+  },
+  {
+   "date": "2016-10-20",
+   "kwh": 2.082,
+   "duty": 0.695,
+   "flag": false
+  },
+  {
+   "date": "2016-10-21",
+   "kwh": 1.808,
+   "duty": 0.6496,
+   "flag": false
+  },
+  {
+   "date": "2016-10-22",
+   "kwh": 1.791,
+   "duty": 0.6567,
+   "flag": false
+  },
+  {
+   "date": "2016-10-23",
+   "kwh": 1.848,
+   "duty": 0.6334,
+   "flag": false
+  },
+  {
+   "date": "2016-10-24",
+   "kwh": 1.92,
+   "duty": 0.6558,
+   "flag": false
+  },
+  {
+   "date": "2016-10-25",
+   "kwh": 1.855,
+   "duty": 0.6405,
+   "flag": false
+  },
+  {
+   "date": "2016-10-26",
+   "kwh": 1.87,
+   "duty": 0.6637,
+   "flag": false
+  },
+  {
+   "date": "2016-10-27",
+   "kwh": 1.798,
+   "duty": 0.6362,
+   "flag": false
+  },
+  {
+   "date": "2016-10-28",
+   "kwh": 1.799,
+   "duty": 0.6347,
+   "flag": false
+  },
+  {
+   "date": "2016-10-29",
+   "kwh": 1.589,
+   "duty": 0.5886,
+   "flag": false
+  },
+  {
+   "date": "2016-10-30",
+   "kwh": 1.582,
+   "duty": 0.5776,
+   "flag": false
+  },
+  {
+   "date": "2016-10-31",
+   "kwh": 1.872,
+   "duty": 0.6434,
+   "flag": false
+  }
+ ],
+ "coverage": {
+  "2016-10-01": 0.985,
+  "2016-10-02": 0.984,
+  "2016-10-03": 0.981,
+  "2016-10-04": 0.982,
+  "2016-10-05": 0.983,
+  "2016-10-06": 0.983,
+  "2016-10-07": 0.983,
+  "2016-10-08": 0.982,
+  "2016-10-09": 0.972,
+  "2016-10-10": 0.984,
+  "2016-10-11": 0.986,
+  "2016-10-12": 0.987,
+  "2016-10-13": 0.977,
+  "2016-10-14": 0.985,
+  "2016-10-15": 0.985,
+  "2016-10-17": 0.983,
+  "2016-10-18": 0.983,
+  "2016-10-19": 0.983,
+  "2016-10-20": 0.983,
+  "2016-10-21": 0.983,
+  "2016-10-22": 0.986,
+  "2016-10-23": 0.985,
+  "2016-10-24": 0.985,
+  "2016-10-25": 0.985,
+  "2016-10-26": 0.987,
+  "2016-10-27": 0.984,
+  "2016-10-28": 0.985,
+  "2016-10-29": 0.982,
+  "2016-10-30": 0.985,
+  "2016-10-31": 0.981
+ },
+ "skipped_days": [
+  {
+   "date": "2016-10-16",
+   "reason": "沒有冰箱檔"
+  }
+ ],
+ "result": {
+  "days_over_limit": 0,
+  "flagged_days": 0,
+  "limit_duty": 0.745
+ }
 }
