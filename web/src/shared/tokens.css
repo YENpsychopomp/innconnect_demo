@@ -39,3 +39,12 @@ a { color: inherit; }
 .demobar button { background: #3A403D; color: #fff; border: 0; border-radius: 8px; padding: 6px 10px; }
 .demobar button[aria-current="true"] { background: var(--teal); }
 .demobar .hide { margin-left: auto; }
+
+/* 手機外框旁的說明（給評審看） */
+.phone-aside { width: 260px; margin-left: 24px; position: sticky; top: 24px; background: var(--surface); border-radius: var(--radius);
+  padding: 14px 16px; font-size: 14px; line-height: 1.6; color: var(--ink); border-left: 4px solid var(--teal); }
+.phone-aside b { display: block; color: var(--teal); margin-bottom: 4px; }
+.phone-aside p { margin: 0; }
+.phone-aside p + p { margin-top: 6px; color: var(--ink-2); font-size: 12px; }
+@media (max-width: 860px) { .phone-stage { flex-direction: column; align-items: center; } .phone-aside { order: -1; width: 390px; margin: 0 0 12px; position: static; } }
+@media (max-width: 500px) { .phone-aside { width: auto; margin: 0; border-radius: 0; border-left: 0; border-bottom: 1px solid var(--line); } }

@@ -155,3 +155,4 @@ DEMO 的冰箱頁用公開資料集的真實量測，不用手捏的曲線。兩
 | 12/15 | 支援部署在子路徑：`shared/api.ts` 新增 `url()`，所有站內 fetch、分享連結都經過它；`main.tsx` 的 BrowserRouter 用 `BASE_URL` 當 basename；`vite.config.ts` 讀 `VITE_BASE`（預設 `/`）；`kb/app.py` 可用 `KB_DIST` 指定前端建置目錄 | 預設行為不變；API 格式不變 |
 | 12/15 | 新增路由 `/app/join`（App.tsx 改為可修改）；分享揪團連結改指向它 | 新頁面；既有路由不變 |
 | 12/15 | `household.json` 電鍋 `plug` 改為 false：只有冰箱加購智慧插座（與計畫書 4.4 一致），頁面加附註說明只有冰箱有用電圖表 | 首頁電鍋不再顯示「插座監測中」 |
+| 12/15 | 電鍋 `plug` 改回 true，加 `web/public/data/ricecooker_enertalk.json`（ENERTALK 第 02 戶電鍋，每日加總）；`PhoneFrame` 新增 `aside`（手機外框旁的說明，`?clean=1` 隱藏）；網址 `?clean=1` 同時隱藏控制列與 aside | 新資料檔；PhoneFrame 加選填屬性 |

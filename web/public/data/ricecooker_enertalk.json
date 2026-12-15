@@ -1,0 +1,211 @@
+{
+ "placeholder": false,
+ "note": "ENERTALK 開放資料集實測（韓國家庭電鍋插座），由 analysis/prep_enertalk.py 計算；只輸出每日加總，不輸出使用時段。",
+ "source": {
+  "dataset": "ENERTALK",
+  "house": "02",
+  "appliance": "rice-cooker",
+  "license": "CC0",
+  "period": "2016-10-01 – 2016-10-31",
+  "citation": "Shin, C. et al. (2019). The ENERTALK dataset, 15 Hz electricity consumption data from 22 houses in Korea. Scientific Data, 6, 193."
+ },
+ "thresholds_w": {
+  "warm": 20.0,
+  "cook": 400.0
+ },
+ "summary": {
+  "days": 31,
+  "kwh_mean": 0.6,
+  "cook_min_mean": 18.4,
+  "warm_h_mean": 6.25
+ },
+ "days": [
+  {
+   "date": "2016-10-01",
+   "kwh": 0.758,
+   "cook_min": 22.8,
+   "warm_h": 8.0
+  },
+  {
+   "date": "2016-10-02",
+   "kwh": 0.64,
+   "cook_min": 19.3,
+   "warm_h": 6.72
+  },
+  {
+   "date": "2016-10-03",
+   "kwh": 0.686,
+   "cook_min": 20.7,
+   "warm_h": 7.24
+  },
+  {
+   "date": "2016-10-04",
+   "kwh": 0.617,
+   "cook_min": 18.8,
+   "warm_h": 6.42
+  },
+  {
+   "date": "2016-10-05",
+   "kwh": 0.254,
+   "cook_min": 7.6,
+   "warm_h": 2.64
+  },
+  {
+   "date": "2016-10-06",
+   "kwh": 0.798,
+   "cook_min": 24.4,
+   "warm_h": 8.4
+  },
+  {
+   "date": "2016-10-07",
+   "kwh": 0.659,
+   "cook_min": 20.4,
+   "warm_h": 6.89
+  },
+  {
+   "date": "2016-10-08",
+   "kwh": 0.76,
+   "cook_min": 23.5,
+   "warm_h": 7.94
+  },
+  {
+   "date": "2016-10-09",
+   "kwh": 0.635,
+   "cook_min": 19.9,
+   "warm_h": 6.57
+  },
+  {
+   "date": "2016-10-10",
+   "kwh": 0.672,
+   "cook_min": 19.7,
+   "warm_h": 7.0
+  },
+  {
+   "date": "2016-10-11",
+   "kwh": 0.653,
+   "cook_min": 20.2,
+   "warm_h": 6.72
+  },
+  {
+   "date": "2016-10-12",
+   "kwh": 0.391,
+   "cook_min": 12.0,
+   "warm_h": 4.03
+  },
+  {
+   "date": "2016-10-13",
+   "kwh": 0.831,
+   "cook_min": 25.9,
+   "warm_h": 8.63
+  },
+  {
+   "date": "2016-10-14",
+   "kwh": 0.598,
+   "cook_min": 18.5,
+   "warm_h": 6.24
+  },
+  {
+   "date": "2016-10-15",
+   "kwh": 0.768,
+   "cook_min": 23.7,
+   "warm_h": 8.06
+  },
+  {
+   "date": "2016-10-16",
+   "kwh": 0.769,
+   "cook_min": 23.8,
+   "warm_h": 8.0
+  },
+  {
+   "date": "2016-10-17",
+   "kwh": 0.68,
+   "cook_min": 21.2,
+   "warm_h": 7.09
+  },
+  {
+   "date": "2016-10-18",
+   "kwh": 0.372,
+   "cook_min": 11.6,
+   "warm_h": 3.86
+  },
+  {
+   "date": "2016-10-19",
+   "kwh": 0.795,
+   "cook_min": 24.4,
+   "warm_h": 8.39
+  },
+  {
+   "date": "2016-10-20",
+   "kwh": 0.166,
+   "cook_min": 5.2,
+   "warm_h": 1.65
+  },
+  {
+   "date": "2016-10-21",
+   "kwh": 0.77,
+   "cook_min": 23.8,
+   "warm_h": 8.06
+  },
+  {
+   "date": "2016-10-22",
+   "kwh": 0.8,
+   "cook_min": 24.4,
+   "warm_h": 8.31
+  },
+  {
+   "date": "2016-10-23",
+   "kwh": 0.319,
+   "cook_min": 9.8,
+   "warm_h": 3.33
+  },
+  {
+   "date": "2016-10-24",
+   "kwh": 0.84,
+   "cook_min": 26.1,
+   "warm_h": 8.75
+  },
+  {
+   "date": "2016-10-25",
+   "kwh": 0.709,
+   "cook_min": 22.0,
+   "warm_h": 7.38
+  },
+  {
+   "date": "2016-10-26",
+   "kwh": 0.756,
+   "cook_min": 23.1,
+   "warm_h": 7.8
+  },
+  {
+   "date": "2016-10-27",
+   "kwh": 0.362,
+   "cook_min": 11.2,
+   "warm_h": 3.71
+  },
+  {
+   "date": "2016-10-28",
+   "kwh": 0.822,
+   "cook_min": 25.5,
+   "warm_h": 8.5
+  },
+  {
+   "date": "2016-10-29",
+   "kwh": 0.006,
+   "cook_min": 0.0,
+   "warm_h": 0.0
+  },
+  {
+   "date": "2016-10-30",
+   "kwh": 0.006,
+   "cook_min": 0.0,
+   "warm_h": 0.0
+  },
+  {
+   "date": "2016-10-31",
+   "kwh": 0.706,
+   "cook_min": 22.2,
+   "warm_h": 7.29
+  }
+ ],
+ "skipped_days": []
+}

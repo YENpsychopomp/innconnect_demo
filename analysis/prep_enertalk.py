@@ -1,4 +1,4 @@
-"""ENERTALK 冰箱插座實測 → web/public/data/fridge_enertalk.json（格式見 CONTRACT.md 第 10 節）。
+"""ENERTALK 插座實測 → web/public/data/fridge_enertalk.json（冰箱，格式見 CONTRACT.md 第 10 節）與 ricecooker_enertalk.json（電鍋）。
 
 資料：ENERTALK dataset（Shin et al., 2019, Scientific Data 6:193），figshare collection 10.6084/m9.figshare.c.4502780，授權 CC0。
 原始 zip 放 analysis/raw/（不進 git），例如 analysis/raw/enertalk-dataset-02.zip。
@@ -106,8 +106,55 @@ def main() -> None:
         "result": {"days_over_limit": int(sum(over)), "flagged_days": int(sum(flags)), "limit_duty": round(limit, 4)},
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    rice_cooker(z, house, dates)
     print(f"\n寫入 {OUT}：{len(rows)} 天，基準 {n} 天 duty 平均 {mean:.3f}、標準差 {std:.3f}，門檻 {limit:.3f}；"
           f"超過門檻 {sum(over)} 天，連續 {CONSECUTIVE} 天以上而標記 {sum(flags)} 天；略過 {skipped}")
+
+
+RICE_OUT = ROOT / "web/public/data/ricecooker_enertalk.json"
+RICE_COOK_W, RICE_WARM_W = 400.0, 20.0  # 功率分布三段：待機 0–3 W、保溫 20–100 W、煮飯 600–690 W
+
+
+def rice_cooker(z: zipfile.ZipFile, house: str, dates: list[str]) -> None:
+    """電鍋：每日用電、煮飯分鐘數、保溫時數。只輸出每日加總，不輸出幾點使用（不記錄作息）。"""
+    names = set(z.namelist())
+    rows, skipped = [], []
+    for d in dates:
+        date = f"{d[:4]}-{d[4:6]}-{d[6:]}"
+        name = f"{house}/{d}/02_rice-cooker.parquet.gzip"
+        if name not in names:
+            skipped.append({"date": date, "reason": "沒有電鍋檔"})
+            continue
+        df = pd.read_parquet(io.BytesIO(z.read(name)), columns=["active_power", "timestamp"]).sort_values("timestamp")
+        pw, ts = df["active_power"].to_numpy(), df["timestamp"].to_numpy()
+        dt = np.clip(np.diff(ts) / 1000.0, 0, None)
+        dt = np.where(dt > 1.0, 0.0, dt)
+        cov = float(dt.sum())
+        if cov < 0.8 * 86400:
+            skipped.append({"date": date, "reason": f"覆蓋率 {cov / 86400:.0%}"})
+            continue
+        scale = 86400 / cov
+        p0 = pw[:-1]
+        rows.append({"date": date,
+                     "kwh": round(float((p0 * dt).sum()) / 3.6e6 * scale, 3),
+                     "cook_min": round(float(dt[p0 > RICE_COOK_W].sum()) * scale / 60, 1),
+                     "warm_h": round(float(dt[(p0 > RICE_WARM_W) & (p0 <= RICE_COOK_W)].sum()) * scale / 3600, 2)})
+    kwh = [r["kwh"] for r in rows]
+    out = {
+        "placeholder": False,
+        "note": "ENERTALK 開放資料集實測（韓國家庭電鍋插座），由 analysis/prep_enertalk.py 計算；只輸出每日加總，不輸出使用時段。",
+        "source": {"dataset": "ENERTALK", "house": house, "appliance": "rice-cooker", "license": "CC0",
+                   "period": f"{rows[0]['date']} – {rows[-1]['date']}",
+                   "citation": "Shin, C. et al. (2019). The ENERTALK dataset, 15 Hz electricity consumption data from 22 houses in Korea. Scientific Data, 6, 193."},
+        "thresholds_w": {"warm": RICE_WARM_W, "cook": RICE_COOK_W},
+        "summary": {"days": len(rows), "kwh_mean": round(float(np.mean(kwh)), 3),
+                    "cook_min_mean": round(float(np.mean([r["cook_min"] for r in rows])), 1),
+                    "warm_h_mean": round(float(np.mean([r["warm_h"] for r in rows])), 2)},
+        "days": rows,
+        "skipped_days": skipped,
+    }
+    RICE_OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"寫入 {RICE_OUT}：{len(rows)} 天，{out['summary']}；略過 {skipped}")
 
 
 if __name__ == "__main__":

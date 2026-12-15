@@ -19,7 +19,7 @@
       "bought_at_quanguo": false, "free_warranty_until": null, "plug": false,
       "maintain": false, "status": "replace", "visit_result": "已用 11 年，加熱變慢、外殼鏽蝕，入冬前更換較安心" },
     { "id": "rice-cooker", "name": "電鍋", "category": "small", "year": 2022,
-      "bought_at_quanguo": true, "free_warranty_until": "2027-06", "plug": false,
+      "bought_at_quanguo": true, "free_warranty_until": "2027-06", "plug": true,
       "maintain": false }
   ],
   "trade_in_credit_initial": 600,

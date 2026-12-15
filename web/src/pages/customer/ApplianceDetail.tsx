@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useDemo, warrantyLabel } from '../../shared/demoStore';
 import { PRICE, ntd } from '../../shared/pricing';
 import FridgePlug from './components/FridgePlug';
+import RiceCookerPlug from './components/RiceCookerPlug';
 import TopBar from './components/TopBar';
 import { ageOf, applianceTag, fullDate, reportTag } from './components/story';
 import './customer.css';
@@ -52,11 +53,13 @@ export default function ApplianceDetail() {
 
         {!a.plug && (
           <p className="muted" style={{ fontSize: 13, margin: 0 }}>
-            這台沒有接智慧插座，所以沒有用電圖表（目前只有冰箱加購插座）。
+            這台沒有接智慧插座，所以沒有用電圖表（目前只有冰箱、電鍋加購插座）。
           </p>
         )}
 
-        {a.plug && a.category !== 'fridge' && (
+        {a.plug && a.id === 'rice-cooker' && <RiceCookerPlug />}
+
+        {a.plug && a.category !== 'fridge' && a.id !== 'rice-cooker' && (
           <section className="card">
             <b>智慧插座：監測中</b>
             <p className="muted" style={{ margin: '4px 0 0', fontSize: 14 }}>

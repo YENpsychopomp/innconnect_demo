@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { maintainUnits, useDemo, warrantyLabel } from '../../shared/demoStore';
 import { PRICE, ntd } from '../../shared/pricing';
 import FridgeTrend from './components/FridgeTrend';
+import RiceCookerPlug from './components/RiceCookerPlug';
 import TopBar from './components/TopBar';
 import { ageOf, atLeast, fullDate, reportTag, shortDate } from './components/story';
 import './customer.css';
@@ -56,6 +57,7 @@ export default function Report() {
         })}
 
         <FridgeTrend />
+        <RiceCookerPlug compact />
 
         <section className="c-credit">
           <b>換機金 {ntd(state.tradeInCredit)} 可折抵</b>

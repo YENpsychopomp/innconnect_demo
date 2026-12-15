@@ -39,7 +39,6 @@ export default function FridgeTrend() {
   return (
     <section className="card">
       <b>冰箱用電趨勢（智慧插座）</b>
-      <p className="c-note">只有冰箱有加購智慧插座，所以報告裡只有冰箱有用電圖表；冷氣、熱水器用 220V 專用迴路，接不了插座。</p>
       <p className="muted" style={{ margin: '2px 0 8px', fontSize: 13 }}>
         每日用電 {days.length} 天；灰色帶是它自己前 {base.length} 天的平常範圍（平均 {mean.toFixed(2)} kWh ± {k}σ）
       </p>
@@ -55,7 +54,7 @@ export default function FridgeTrend() {
           <g key={p.date} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
             <rect x={x(i) - pw / days.length / 2} y={T} width={pw / days.length} height={ph} fill="transparent" />
             {p.flag && <circle cx={x(i)} cy={y(p.kwh)} r={3.5} className="pt flag" />}
-            {(i % step === 0 || i === days.length - 1) && <text x={x(i)} y={H - 5} className="ax" textAnchor="middle">{md(p.date)}</text>}
+            {((i % step === 0 && days.length - 1 - i >= step / 2) || i === days.length - 1) && <text x={x(i)} y={H - 5} className="ax" textAnchor="middle">{md(p.date)}</text>}
           </g>
         ))}
         {hover !== null && (() => {
