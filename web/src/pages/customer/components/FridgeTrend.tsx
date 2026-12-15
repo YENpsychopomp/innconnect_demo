@@ -71,7 +71,7 @@ export default function FridgeTrend() {
       </svg>
       <p style={{ margin: '8px 0 0', fontSize: 14 }}>
         近 7 天平均 {recent.toFixed(2)} kWh／天，比自己的基準{diff >= 0 ? '高' : '低'} {Math.abs(diff)}%
-        {flagged > 0 ? `；有 ${flagged} 天連續超出平常範圍（紅點）。` : '，都在平常範圍內。'}
+        {flagged > 0 ? `；有 ${flagged} 天連續高於平常範圍（紅點）。` : `，沒有連續 ${d.rule.consecutive_days} 天高於平常範圍的情形。`}
       </p>
       <p className="muted" style={{ fontSize: 12, margin: '6px 0 0' }}>
         只和這台冰箱自己過去的用電比，判斷「比平常吃力」，不判斷零件、不預測壽命。

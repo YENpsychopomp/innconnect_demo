@@ -62,7 +62,7 @@ export default function FridgePlug({ inWarranty }: { inWarranty: boolean }) {
       {!last?.flag && (
         <p className="c-ok" role="status">
           {flagged === 0
-            ? `這 ${d.days.length} 天都在平常範圍內，沒有連續 ${d.rule.consecutive_days} 天偏高，不需要提醒。`
+            ? `這 ${d.days.length} 天沒有連續 ${d.rule.consecutive_days} 天高於平常範圍（比平常吃力），不需要提醒。`
             : `最近幾天在平常範圍內；先前有 ${flagged} 天連續偏高（紅點）。`}
         </p>
       )}
