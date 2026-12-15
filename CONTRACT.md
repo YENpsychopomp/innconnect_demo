@@ -33,7 +33,7 @@
 | `/app` | `pages/customer/HomeScreen.tsx` | A | 手機 |
 | `/app/booking` | `pages/customer/Booking.tsx` | A | 手機 |
 | `/app/join` | `pages/customer/JoinGroup.tsx`（揪團連結：誰揪的、哪天、成團折扣、怎麼加入；`?d=日期&n=已預約戶數`） | A | 手機 |
-| `/app/upload` | `pages/customer/Upload.tsx`（嵌入 3D 平面圖上傳頁） | A | 手機 |
+| `/app/upload` | `pages/customer/Upload.tsx`（嵌入 3D 平面圖上傳頁；網頁版） | A | 寬版 |
 | `/app/report` | `pages/customer/Report.tsx` | A | 手機 |
 | `/app/appliance/:id` | `pages/customer/ApplianceDetail.tsx` | A | 手機 |
 | `/line` | `pages/line/LineChat.tsx` | A | 手機 |

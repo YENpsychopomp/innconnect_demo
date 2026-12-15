@@ -34,7 +34,7 @@ export default function App() {
         <Route path="/app" element={phone(<HomeScreen />, PLUG_NOTE)} />
         <Route path="/app/booking" element={phone(<Booking />)} />
         <Route path="/app/join" element={phone(<JoinGroup />)} />
-        <Route path="/app/upload" element={phone(<Upload />)} />
+        <Route path="/app/upload" element={<Upload />} />
         <Route path="/app/report" element={phone(<Report />, PLUG_NOTE)} />
         <Route path="/app/appliance/:id" element={phone(<ApplianceDetail />, PLUG_NOTE)} />
         <Route path="/line" element={phone(<LineChat />)} />
