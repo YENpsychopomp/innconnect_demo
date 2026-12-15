@@ -50,6 +50,12 @@ export default function ApplianceDetail() {
 
         {a.plug && a.category === 'fridge' && <FridgePlug inWarranty={!!w} />}
 
+        {!a.plug && (
+          <p className="muted" style={{ fontSize: 13, margin: 0 }}>
+            這台沒有接智慧插座，所以沒有用電圖表（目前只有冰箱加購插座）。
+          </p>
+        )}
+
         {a.plug && a.category !== 'fridge' && (
           <section className="card">
             <b>智慧插座：監測中</b>

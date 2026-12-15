@@ -54,6 +54,7 @@ export default function FridgePlug({ inWarranty }: { inWarranty: boolean }) {
   return (
     <section className="card">
       <b>智慧插座：{metricName}</b>
+      <p className="c-note">這台冰箱有加購智慧插座，所以看得到用電圖表；家裡其他家電沒有接插座，不會顯示。</p>
       <p className="muted" style={{ margin: '2px 0 8px', fontSize: 13 }}>
         {d.fridge_type === 'inverter' ? '變頻冰箱看每日用電量' : '定頻冰箱看運轉時間比例'}；灰色帶是過去 {d.baseline.days} 天的平常範圍（平均 ± {k} 個標準差）
       </p>

@@ -154,3 +154,4 @@ DEMO 的冰箱頁用公開資料集的真實量測，不用手捏的曲線。兩
 | 12/15 | `mock_kb.json` 新增 `customer_more`（停電、故障代碼、保養三題，依櫻花 EH 說明書 p.2），`shared/api.ts` 與 `kb/app.py` 的 customer mock 先比對它；QR 頁常見操作改為說明書有寫的四題 | 只影響離線／mock 行為；API 格式不變 |
 | 12/15 | 支援部署在子路徑：`shared/api.ts` 新增 `url()`，所有站內 fetch、分享連結都經過它；`main.tsx` 的 BrowserRouter 用 `BASE_URL` 當 basename；`vite.config.ts` 讀 `VITE_BASE`（預設 `/`）；`kb/app.py` 可用 `KB_DIST` 指定前端建置目錄 | 預設行為不變；API 格式不變 |
 | 12/15 | 新增路由 `/app/join`（App.tsx 改為可修改）；分享揪團連結改指向它 | 新頁面；既有路由不變 |
+| 12/15 | `household.json` 電鍋 `plug` 改為 false：只有冰箱加購智慧插座（與計畫書 4.4 一致），頁面加附註說明只有冰箱有用電圖表 | 首頁電鍋不再顯示「插座監測中」 |

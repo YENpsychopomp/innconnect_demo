@@ -39,6 +39,7 @@ export default function FridgeTrend() {
   return (
     <section className="card">
       <b>冰箱用電趨勢（智慧插座）</b>
+      <p className="c-note">只有冰箱有加購智慧插座，所以報告裡只有冰箱有用電圖表；冷氣、熱水器用 220V 專用迴路，接不了插座。</p>
       <p className="muted" style={{ margin: '2px 0 8px', fontSize: 13 }}>
         每日用電 {days.length} 天；灰色帶是它自己前 {base.length} 天的平常範圍（平均 {mean.toFixed(2)} kWh ± {k}σ）
       </p>
