@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useDemo } from './demoStore';
 
 const PAGES: [string, string][] = [
-  ['/line', 'LINE'], ['/app', 'App'], ['/app/report', '報告'], ['/staff', '店員端'],
+  ['/line', 'LINE'], ['/app', 'App'], ['/app/report', '報告'], ['/app/upload', '上傳影片'], ['/staff', '店員端'],
   ['/staff/practice', '練習'], ['/qr/wh-b-15g', 'QR'], ['/dashboard', '看板'],
 ];
 
