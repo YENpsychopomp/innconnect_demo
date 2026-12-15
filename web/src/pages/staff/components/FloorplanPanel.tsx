@@ -6,7 +6,8 @@ export default function FloorplanPanel() {
   const [jobs, setJobs] = useState<FloorplanJob[] | null>(null);
   const [base, setBase] = useState(FLOORPLAN_URL);
   const [ok, setOk] = useState(true);
-  const [sel, setSel] = useState<string | null>(null);
+  // 網址 ?job=<job_id> 可直接選好某個檔案（展示、截圖用）
+  const [sel, setSel] = useState<string | null>(() => new URLSearchParams(window.location.search).get('job'));
 
   const load = () => {
     setJobs(null);
